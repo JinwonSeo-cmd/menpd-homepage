@@ -160,35 +160,22 @@
     });
   });
 
-  // ---- 7. 과정별 문의: 버튼을 누르면 문의 양식에 과정명이 들어갑니다 ----
-  var inqText = document.getElementById('inqText');
-  var inqMsg = document.getElementById('inqMsg');
-  function say(msg) { if (inqMsg) inqMsg.textContent = msg; }
-  [].slice.call(document.querySelectorAll('[data-course]')).forEach(function (btn) {
+  // ---- 7. 복사 버튼: data-copy="글상자 id" 를 가진 버튼을 누르면 그 글상자 내용을 복사합니다 ----
+  [].slice.call(document.querySelectorAll('[data-copy]')).forEach(function (btn) {
+    var box = document.getElementById(btn.getAttribute('data-copy'));
+    var msg = document.getElementById(btn.getAttribute('data-copy-msg'));
+    if (!box) return;
+    function say(text) { if (msg) msg.textContent = text; }
     btn.addEventListener('click', function () {
-      if (!inqText) return;
-      var name = btn.getAttribute('data-course');
-      var line = '· 과정: ' + name;
-      inqText.value = /^· 과정:.*$/m.test(inqText.value)
-        ? inqText.value.replace(/^· 과정:.*$/m, line)
-        : line + '\n' + inqText.value;
-      say('‘' + name + '’ 과정으로 양식을 채웠습니다.');
-      document.getElementById('inquiry').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    });
-  });
-
-  var inqCopy = document.getElementById('inqCopy');
-  if (inqCopy && inqText) {
-    inqCopy.addEventListener('click', function () {
-      function done() { say('복사했습니다. 카카오톡이나 이메일에 붙여넣어 보내 주세요.'); }
+      function done() { say('복사했습니다. 메신저나 메일에 붙여넣어 보내 주세요.'); }
       function fallback() {
-        inqText.focus(); inqText.select();
+        box.focus(); box.select();
         try { document.execCommand('copy'); done(); }
-        catch (e) { say('복사하지 못했습니다. 양식을 직접 선택해 복사해 주세요.'); }
+        catch (e) { say('복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.'); }
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(inqText.value).then(done, fallback);
+        navigator.clipboard.writeText(box.value).then(done, fallback);
       } else { fallback(); }
     });
-  }
+  });
 })();

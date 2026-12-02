@@ -143,7 +143,7 @@ ul, ol { list-style: none; }
 .menu a:hover { color: var(--d-beam); }
 
 /* ---------- 히어로 ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; background: #07090c; }
+.hero { position: relative; height: calc(100vh - 68px); height: calc(100svh - 68px); min-height: 560px; overflow: hidden; background: #07090c; }
 .hero-slide { position: absolute; inset: 0; z-index: 0; clip-path: inset(0 0 0 100%); }
 .hero-slide.is-prev { z-index: 1; clip-path: inset(0); }
 .hero-slide.is-on { z-index: 2; clip-path: inset(0); transition: clip-path 1.25s var(--d-ease); }
