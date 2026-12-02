@@ -159,4 +159,36 @@
       rowEl.setAttribute('data-shown', '1');
     });
   });
+
+  // ---- 7. 과정별 문의: 버튼을 누르면 문의 양식에 과정명이 들어갑니다 ----
+  var inqText = document.getElementById('inqText');
+  var inqMsg = document.getElementById('inqMsg');
+  function say(msg) { if (inqMsg) inqMsg.textContent = msg; }
+  [].slice.call(document.querySelectorAll('[data-course]')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!inqText) return;
+      var name = btn.getAttribute('data-course');
+      var line = '· 과정: ' + name;
+      inqText.value = /^· 과정:.*$/m.test(inqText.value)
+        ? inqText.value.replace(/^· 과정:.*$/m, line)
+        : line + '\n' + inqText.value;
+      say('‘' + name + '’ 과정으로 양식을 채웠습니다.');
+      document.getElementById('inquiry').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+
+  var inqCopy = document.getElementById('inqCopy');
+  if (inqCopy && inqText) {
+    inqCopy.addEventListener('click', function () {
+      function done() { say('복사했습니다. 카카오톡이나 이메일에 붙여넣어 보내 주세요.'); }
+      function fallback() {
+        inqText.focus(); inqText.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { say('복사하지 못했습니다. 양식을 직접 선택해 복사해 주세요.'); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inqText.value).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
 })();
