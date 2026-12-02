@@ -1282,8 +1282,13 @@ section:not(.book-section) .section-title-row .section-sub {
   flex-direction: column;
 }
 
+.review-card--wide {
+  grid-column: 1 / -1;
+}
+
 .review-quote {
   font-size: 17px;
+  word-break: keep-all;
   color: #ffffff;
   margin: 0 0 var(--spacing-24);
   flex: 1;
