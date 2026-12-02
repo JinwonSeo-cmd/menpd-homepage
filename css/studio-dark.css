@@ -1,5 +1,5 @@
 /* =========================================================
-   멘피디 AI — 다크 톤 메인 시안 (index-dark.html 전용)
+   멘피디 AI — 다크 톤 메인 (index.html 전용)
    기존 styles.css / ai-studio.css 와 섞어 쓰지 않습니다.
    ========================================================= */
 
@@ -27,6 +27,7 @@
 *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+section[id], div[id] { scroll-margin-top: 76px; }
 
 body {
   margin: 0;
