@@ -1,0 +1,165 @@
+/* =========================================================
+   멘피디 AI — 하위 페이지(준비사항·준비자료·자료실·게시판) 새 디자인 덧씌우기
+   각 페이지의 기존 스타일 맨 뒤에 불러옵니다.
+   머리(헤더·소개)는 첫 화면과 같은 먹색, 본문은 읽기 편한 종이색입니다.
+   ========================================================= */
+
+.dusk-page {
+  --d-ink: #0c0f13;
+  --d-ink-2: #12161c;
+  --d-ivory: #ede9e0;
+  --d-mute: #99a1ad;
+  --d-beam: #ebc35a;
+  --d-paper: #ece8df;
+
+  /* 기존 페이지가 쓰는 변수를 새 색으로 바꿉니다 */
+  --ink: #15191f;
+  --accent: #15191f;
+  --paper: #f8f6f1;
+  --wash: #e2ddd2;
+  --line: rgba(21, 25, 31, 0.14);
+  --muted: #5c636d;
+  --radius: 6px;
+
+  background: var(--d-paper) !important;
+  background-image: none !important;
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 헤더: 첫 화면과 같은 먹색 띠 ---------- */
+.dusk-page .top {
+  position: sticky !important;
+  top: 0 !important;
+  width: 100% !important;
+  min-height: 68px;
+  margin: 0 !important;
+  padding: 10px clamp(20px, 3.2vw, 48px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(237, 233, 224, 0.13) !important;
+  border-radius: 0 !important;
+  background: rgba(12, 15, 19, 0.94) !important;
+  box-shadow: none !important;
+}
+.dusk-page .top .top-brand {
+  color: var(--d-ivory) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+}
+.dusk-page .top .top-brand i { font-style: normal; color: var(--d-beam); }
+.dusk-page .top-links { gap: 2px 20px !important; flex-wrap: wrap; justify-content: flex-end; }
+.dusk-page .top-links a {
+  min-height: 0 !important;
+  padding: 6px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--d-mute) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+.dusk-page .top-links a:hover,
+.dusk-page .top-links a:focus-visible { color: var(--d-ivory) !important; background: none !important; }
+.dusk-page .top-links a[aria-current="page"] {
+  color: var(--d-ivory) !important;
+  border-bottom-color: var(--d-beam) !important;
+  background: none !important;
+}
+
+/* ---------- 페이지 소개: 화면 끝까지 먹색, 큰 제목 ---------- */
+.dusk-page .page-intro {
+  min-height: 0 !important;
+  padding: clamp(56px, 8vw, 120px) 0 clamp(44px, 6vw, 84px) !important;
+  margin-bottom: clamp(36px, 5vw, 64px);
+  color: var(--d-ivory) !important;
+  background: var(--d-ink);
+  box-shadow: 0 0 0 100vmax var(--d-ink);
+  clip-path: inset(0 -100vmax);
+}
+.dusk-page .page-intro::after { display: none !important; }
+.dusk-page .page-intro h1 {
+  color: var(--d-ivory) !important;
+  font-size: clamp(38px, 6vw, 92px) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.05em !important;
+  margin-top: 18px !important;
+}
+.dusk-page .page-intro .lede,
+.dusk-page .page-intro .lede-highlight,
+.dusk-page .page-intro p {
+  color: var(--d-mute) !important;
+  font-size: clamp(16px, 1.4vw, 20px) !important;
+  line-height: 1.7 !important;
+}
+.dusk-page .page-intro b,
+.dusk-page .page-intro strong { color: var(--d-ivory) !important; }
+.dusk-page .page-intro .badge {
+  display: inline-block;
+  background: var(--d-beam) !important;
+  color: #17130a !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+.dusk-page .wrap { padding-top: 0 !important; overflow: visible !important; }
+html:has(body.dusk-page), body.dusk-page { overflow-x: clip; }
+
+/* ---------- 본문: 종이색 위 먹색 글자, 모서리는 덜 둥글게 ---------- */
+.dusk-page .wrap h2 { letter-spacing: -0.035em; }
+.dusk-page .group-num { color: #a3782a !important; font-family: inherit !important; }
+.dusk-page :is(.acc, .session, .tri-card, .choice-card, .kim, .say-hi, .press, .item, .item-group,
+  .step, .tip, .note, .empty, .panel, .quicklink-card, .game-btn, .w2, .card, .box, .mission) {
+  border-radius: 6px !important;
+}
+.dusk-page :is(.acc, .session, .tri-card, .choice-card, .kim, .say-hi, .item, .step, .tip, .note, .panel) {
+  box-shadow: none !important;
+}
+.dusk-page .copybox { border-radius: 6px !important; background: #15191f !important; }
+.dusk-page .depth-card,
+.dusk-page .depth-card:hover { box-shadow: none !important; translate: none !important; rotate: none !important; }
+
+/* 파란 계열로 칠해진 기본 요소를 먹색으로 */
+.dusk-page .chip[aria-pressed="true"],
+.dusk-page .ext,
+.dusk-page .link .tag,
+.dusk-page .gate button,
+.dusk-page .copy-btn.copied { background: #15191f !important; border-color: #15191f !important; color: var(--d-ivory) !important; }
+.dusk-page .chip:hover { background: #fff !important; color: #15191f !important; }
+.dusk-page :is(.cat, .badge.lock, .badge, .mark) { background: rgba(21, 25, 31, 0.07); color: #3b414a; }
+.dusk-page :is(.body, .count, .date, .summary) { color: var(--muted) !important; }
+.dusk-page .file,
+.dusk-page .link { background: var(--paper) !important; border-color: var(--line) !important; border-radius: 6px !important; }
+.dusk-page .file:hover,
+.dusk-page .link:hover { background: #fff !important; border-color: #15191f !important; }
+.dusk-page .item:hover,
+.dusk-page .item.open,
+.dusk-page .step:hover,
+.dusk-page .acc[open] { border-color: rgba(21, 25, 31, 0.4) !important; }
+
+.dusk-page :focus-visible { outline: 2px solid #a3782a; outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .dusk-page .top { flex-wrap: wrap; row-gap: 4px; }
+  .dusk-page .top-links { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; width: 100%; scrollbar-width: none; }
+  .dusk-page .top-links::-webkit-scrollbar { display: none; }
+  .dusk-page .top-links a { white-space: nowrap; font-size: 14px !important; }
+}
+
+/* ---------- 바로가기 띠(.jump): 고정되면 헤더 아래 먹색 띠로 ---------- */
+.dusk-page .jump.pin {
+  top: 68px !important;
+  background: rgba(12, 15, 19, 0.94) !important;
+  border: 1px solid rgba(237, 233, 224, 0.13) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.dusk-page .jump.pin a { background: transparent !important; border-color: rgba(237, 233, 224, 0.28) !important; color: var(--d-ivory) !important; text-shadow: none !important; }
+.dusk-page .jump.pin a span { color: var(--d-beam) !important; font-family: inherit !important; }
+.dusk-page .jump.pin a:hover { background: var(--d-ivory) !important; color: var(--d-ink) !important; }
