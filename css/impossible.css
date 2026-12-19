@@ -1,0 +1,245 @@
+/* =========================================================
+   멘피디 AI — "블러드 레드 펑크 포스터" 테마 (index.html 전용)
+   studio-dark.css 위에 덮어쓰는 파일입니다.
+   되돌리려면 index.html 에서 이 파일 <link> 한 줄만 지우면 됩니다.
+   팔레트: 와인 #260212 / 버건디 #4f0423 / 레드 #e10600 / 블러시 #ffc7c6 / 블랙 / 화이트
+   ========================================================= */
+
+:root {
+  --d-ink: #260212;        /* Velvet Wine: 페이지 바닥 */
+  --d-ink-2: #4f0423;      /* Burgundy Stage: 섹션·카드 면 */
+  --d-ink-3: #4f0423;
+  --d-line: rgba(0, 0, 0, 0.55);          /* 검정 헤어라인 */
+  --d-line-strong: #000;
+  --d-ivory: #ffffff;      /* Bone White */
+  --d-mute: #ffc7c6;       /* Blush: 보조 글자 */
+  --d-dim: rgba(255, 199, 198, 0.62);
+  --d-beam: #e10600;       /* Impossible Red: 액션·강조 단 하나의 색 */
+  --red: #e10600;
+  --blush: #ffc7c6;
+
+  --p-display: "Anton", "Black Han Sans", "Pretendard Variable", sans-serif;
+  --p-radius: 15px;
+}
+
+body { background: var(--d-ink); }
+::selection { background: var(--red); color: #fff; }
+
+/* ---------- 디스플레이 서체: 포스터처럼 꽉 찬 굵은 제목 ---------- */
+.hero-title, .h-xl, .h-lg, .menu-big a, .loader-mark,
+.course-format b, .facts b, .kinds b, .orgs li, .loader-count {
+  font-family: var(--p-display);
+  font-weight: 400;              /* Black Han Sans 는 단일 굵기 */
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 로딩 ---------- */
+.loader { background: var(--d-ink); }
+.loader-mark { color: var(--red); font-size: clamp(48px, 9vw, 140px); }
+.loader-mark i { color: var(--blush); }
+.loader-count { color: var(--red); }
+
+/* ---------- 헤더: 항상 검정 바 ---------- */
+.top, .top.is-solid {
+  background: #000;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom: 0;
+}
+.brand { font-family: var(--p-display); font-weight: 400; color: var(--red); font-size: 26px; letter-spacing: 0.02em; }
+.brand i { color: var(--blush); }
+.ticker-track span { color: var(--blush); letter-spacing: 0.02em; }
+.ticker-track span:nth-child(even) { color: var(--red); }
+.top-nav a { letter-spacing: 0.02em; }
+.top-nav a::after { background: var(--red); height: 2px; }
+.menu-btn { border-color: #fff; border-radius: var(--p-radius); }
+.menu-btn:hover { background: var(--red); border-color: var(--red); }
+.menu-btn:hover span { background: #fff; }
+
+/* 전체 메뉴 */
+.menu { background: var(--d-ink); }
+.menu h2 { color: var(--red); border-bottom-color: #000; }
+.menu-big a { color: var(--red); line-height: 1.05; font-size: clamp(40px, 6vw, 88px); }
+.menu-big a:hover { color: var(--blush); }
+.menu-list a:hover { color: var(--blush); }
+
+/* ---------- 버튼: 15px 라운드, 레드 채움 + 화이트 고스트 ---------- */
+.btn {
+  border-radius: var(--p-radius);
+  border: 1px solid #fff;
+  color: #fff;
+  min-height: 50px; padding: 0 22px;
+  font-weight: 600; letter-spacing: 0.02em; gap: 8px;
+}
+.btn:hover { background: #fff; color: var(--red); border-color: #fff; }
+.btn-solid { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-solid::after { content: "›"; font-size: 1.35em; line-height: 1; margin-top: -2px; }
+.btn-solid:hover { background: #fff; border-color: #fff; color: var(--red); }
+
+/* ---------- 히어로: 와인 바탕 + 초대형 레드 제목 + 마스크 컷 사진 ---------- */
+.hero { background: var(--d-ink); }
+.hero-shade { display: none; }
+.hero-slide { inset: 50% 3% 6% 56%; }
+.hero-media {
+  filter: none;
+  -webkit-clip-path: polygon(8% 4%, 46% 0%, 88% 7%, 100% 38%, 94% 74%, 70% 100%, 26% 95%, 2% 70%, 0% 30%);
+  clip-path: polygon(8% 4%, 46% 0%, 88% 7%, 100% 38%, 94% 74%, 70% 100%, 26% 95%, 2% 70%, 0% 30%);
+}
+.hero-body { z-index: 5; top: clamp(110px, 15vh, 170px); bottom: auto; }
+.hero-title {
+  color: var(--red);
+  font-size: clamp(56px, 10.4vw, 188px);
+  line-height: 0.92;
+  max-width: none;
+  text-shadow: none;
+}
+.hero-title .ln { padding-bottom: 0.04em; margin-bottom: -0.04em; }
+.hero-title .ln:nth-child(2) > span { color: var(--blush); }
+.hero-lead { color: #fff; max-width: 26em; }
+.hero-tag { background: var(--red); color: #fff; border-radius: var(--p-radius); letter-spacing: 0.02em; }
+.hero-place { color: var(--blush); }
+.hero-count { color: var(--blush); }
+.hero-bar { background: rgba(0, 0, 0, 0.6); height: 2px; }
+.hero-arrows button { border-color: #fff; border-radius: var(--p-radius); }
+.hero-arrows button:hover { background: var(--red); border-color: var(--red); }
+
+/* ---------- 수강생 바로가기: 블러시 알약 토글 ---------- */
+.quick { background: #000; border-bottom: 0; }
+.quick-in { gap: 6px; }
+.quick-label { color: var(--red); margin-right: 10px; font-weight: 700; letter-spacing: 0.02em; }
+.quick a {
+  padding: 8px 16px; border: 1px solid rgba(255, 199, 198, 0.45); border-radius: var(--p-radius);
+  color: var(--blush); font-size: 15px; font-weight: 500;
+}
+.quick a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ---------- 섹션 제목: 가운데 정렬 대형 선언 ---------- */
+.sec-alt { background: var(--d-ink-2); }
+.split { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 28px; }
+.split .lead { margin-left: auto; margin-right: auto; }
+.h-xl {
+  color: var(--red);
+  font-size: clamp(48px, 9vw, 160px);
+  line-height: 0.92;
+}
+.h-lg {
+  color: var(--red);
+  font-size: clamp(40px, 6.4vw, 104px);
+  line-height: 0.95;
+}
+.sec-head .h-lg { text-align: center; }
+#method .sec-head, #method .sec-head + * { text-align: initial; }
+#method .sec-head { text-align: center; }
+.h-xl .ln:nth-child(2) > span, .h-xl .ln:nth-child(3) > span { color: var(--blush); }
+
+/* 제목 위 브래킷 장식 ◂ … ▸ */
+.split > .h-xl::before, .sec-head > .h-lg::before {
+  display: block; margin-bottom: 18px;
+  font-family: "Pretendard Variable", sans-serif;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--red);
+  content: "◂ MENPD AI ▸";
+}
+#lecture .h-xl::before { content: "◂ 커리큘럼 ▸"; }
+#about .h-xl::before { content: "◂ 왜 멘피디인가 ▸"; }
+#photos .h-xl::before { content: "◂ 현장 ▸"; }
+#reviews .h-xl::before { content: "◂ 후기 ▸"; }
+#refer .h-xl::before { content: "◂ 회사에 추천하기 ▸"; }
+#contact .h-xl::before { content: "◂ 문의 ▸"; }
+
+.lead { color: var(--blush); }
+.lead strong { color: #fff; }
+
+/* 숫자 */
+.facts, .kinds, .rows, .quotes, .links, .steps, .contact-list, .courses, .book-points { border-top-color: #000; }
+.facts b, .kinds b { color: var(--red); font-size: clamp(32px, 3.6vw, 56px); line-height: 1; }
+
+/* 강의 분야 행 */
+.row h3 { color: #fff; }
+.row:hover h3 { color: var(--red); }
+.row p { color: var(--blush); }
+
+/* 생성의 7단계 사다리: 버건디 카드 + 검정 헤어라인 */
+.ladder li {
+  background: var(--d-ink-2); border: 1px solid #000; border-top: 3px solid var(--red);
+  border-radius: 12px 12px 0 0;
+}
+#lecture .ladder li { background: var(--d-ink); }
+.ladder li span { color: var(--blush); }
+
+/* 과정 카드 */
+.course { border-bottom-color: #000; }
+.course-format b { color: var(--red); font-size: clamp(72px, 9vw, 160px); line-height: 0.85; }
+.course-main h3 { color: #fff; }
+.ctable { background: var(--d-ink); border: 1px solid #000; border-radius: 12px; }
+.ctable li strong { color: #fff; }
+
+/* 출강 기관 */
+.orgs li { color: var(--blush); }
+.orgs li:nth-child(3n+1) { color: var(--red); }
+
+/* 문의 양식 */
+.inq textarea { background: var(--d-ink-2); border: 1px solid #000; border-radius: 12px; color: #fff; }
+.inq textarea::placeholder { color: var(--d-dim); }
+
+/* 사진: 원색 그대로, 카드 라운드 */
+.shot-frame { border-radius: 12px; background: var(--d-ink-2); }
+.shot img { filter: saturate(1.05); }
+.shot:hover img { filter: saturate(1.15); }
+.shot figcaption span:last-child { color: var(--blush); }
+.work-frame { border-radius: 12px; overflow: hidden; }
+
+/* 후기 */
+.quote blockquote { color: #fff; }
+.quote cite { color: var(--blush); }
+.quote cite b { color: var(--red); }
+
+/* 저서 */
+.book-cover { box-shadow: none; border: 1px solid #000; border-radius: 12px; overflow: hidden; }
+.book h3 { color: #fff; }
+
+/* 링크 목록 */
+.links a:hover { color: var(--red); }
+
+/* 진행 방식 */
+.steps b { color: #fff; }
+.steps span { color: var(--blush); }
+
+/* 문의 행 */
+.contact-row .v { color: #fff; }
+.contact-row:hover .v { color: var(--red); }
+.contact-row .go { color: var(--red); font-weight: 600; letter-spacing: 0.04em; }
+
+/* 푸터 */
+.foot { background: #000; border-top: 0; color: var(--blush); }
+.foot b { font-family: var(--p-display); font-weight: 400; color: var(--red); font-size: 28px; letter-spacing: 0.02em; }
+
+/* 카카오 버튼: 그림자 제거(평면 원칙) */
+.kakao-fab { box-shadow: none; border: 1px solid #000; }
+
+/* 캘린더 */
+.section-schedule { background: var(--d-ink-2); border-top: 0; }
+.section-schedule h2 { color: var(--red) !important; font-family: var(--p-display) !important; font-weight: 400 !important; letter-spacing: 0.01em !important; font-size: clamp(40px, 5vw, 80px) !important; }
+.section-schedule .sc-cal { background: var(--d-ink) !important; border: 1px solid #000; border-radius: 12px !important; }
+.section-schedule .sc-ev { background: var(--red) !important; color: #fff !important; }
+
+:focus-visible { outline-color: var(--blush); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1080px) {
+  .hero-slide { inset: 56% 4% 14% 46%; }
+  .ladder li { border-radius: 0 12px 12px 0; border-top: 1px solid #000; border-left: 3px solid var(--red); }
+}
+
+@media (max-width: 760px) {
+  .hero-slide { inset: 84px 10% 63% 10%; }
+  .hero-body { top: auto; bottom: 96px; }
+  .hero-title { font-size: clamp(48px, 14vw, 80px); }
+  .h-xl { font-size: clamp(42px, 12.5vw, 72px); }
+  .h-lg { font-size: clamp(36px, 10.5vw, 60px); }
+  .split > .h-xl::before, .sec-head > .h-lg::before { font-size: 13px; margin-bottom: 12px; }
+}
+
+/* 슬라이드 컨트롤은 왼쪽 아래로(사진과 겹치지 않게) */
+@media (min-width: 761px) {
+  .hero-ctrl { left: var(--d-gutter); right: auto; bottom: clamp(36px, 6vh, 64px); }
+}
