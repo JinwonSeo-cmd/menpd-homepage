@@ -162,6 +162,24 @@ h2,.glass h3,.photocard .cap h3,.uicard h3,.course-head h3,.book h3{word-break:k
 .review blockquote{margin:20px 0 18px;font-family:var(--serif);font-size:23px;line-height:1.55;color:var(--cloud)}
 .review cite{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--fog)}
 
+/* AI 영상정보 — 목록은 data/videos.json */
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 12px;margin-top:60px}
+.vcard{min-width:0}
+.vthumb{display:block;position:relative;width:100%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#111;border:0;padding:0;cursor:pointer}
+.vthumb img{width:100%;height:100%;object-fit:cover;transition:.35s}
+.vthumb:hover img{transform:scale(1.03)}
+.vthumb i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62)}
+.vthumb i::after{content:"";position:absolute;left:22px;top:17px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vthumb:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+.vcard .mono{color:var(--fog);margin-top:18px}
+.vcard h3{font-size:20px;line-height:1.4;margin:8px 0 6px;word-break:keep-all}
+.vcard p{margin:0;font-size:14px;word-break:keep-all}
+.vcard .src{display:inline-block;word-break:keep-all;padding:10px 0;font-size:13px;color:var(--fog);text-decoration:underline;text-underline-offset:4px}
+.vmore{text-align:center;margin-top:32px}
+.vmore[hidden]{display:none}
+#vlb iframe{width:min(92vw,calc(84svh*9/16));aspect-ratio:9/16;border:0;border-radius:16px;background:#000}
+@media(max-width:900px){.videos{grid-template-columns:1fr 1fr}}
+
 /* book silver inverted (1 of 2 max) */
 .book{margin-top:70px;background:var(--silver);border-radius:30px;padding:44px;display:grid;grid-template-columns:220px 1fr;gap:44px;color:#222}
 .book img{border-radius:12px;width:100%}
@@ -222,7 +240,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
   <header>
     <a class="logo" href="#">멘피디<small>MENPD AI</small></a>
     <nav>
-      <a href="#prep">준비사항</a><a href="#curriculum">커리큘럼</a><a href="#field">현장</a><a href="#reviews">후기</a><a href="#contact">문의</a>
+      <a href="#prep">준비사항</a><a href="#curriculum">커리큘럼</a><a href="#field">현장</a><a href="#reviews">후기</a><a href="#videos">AI 영상</a><a href="#contact">문의</a>
     </nav>
     <div class="hright"><a class="login" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="btn" href="#contact">강의 문의하기 →</a></div>
   </header>
@@ -326,6 +344,17 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
     <div class="review"><div class="stars">★★★★★</div><blockquote>“8시간이 꽉 찬 구성이었습니다. 이론부터 실전까지 정말 꽉 찼어요”</blockquote><cite>문체부 · 강OO 주무관</cite></div>
     <div class="review"><div class="stars">★★★★★</div><blockquote>“강의에서 돌아오자 마자 전파교육했습니다. 앞으로 일이 쉬워질 것 같아요”</blockquote><cite>대구교통관리공단 · 손OO 대리</cite></div>
   </div>
+ </section>
+
+ <section id="videos" hidden>
+  <div class="kicker mono">AI 영상정보</div>
+  <h2>요즘 볼 만한 AI 영상</h2>
+  <p class="lead">멘피디가 골라 둔 영상 모음입니다. 누르면 원본 영상이 바로 재생됩니다.</p>
+  <div class="videos" id="videoGrid"></div>
+  <div class="vmore" id="videoMore" hidden><button class="btn ghost" type="button">영상 더 보기</button></div>
+ </section>
+
+ <section id="book" style="padding-top:20px">
   <div class="book">
     <img src="images/book-cover-1.jpg" alt="인스타그램 릴스 & 알고리즘 공략법 표지">
     <div><div class="mono">저서 · 2026년 출판</div><h3>인스타그램 릴스 &amp;<br>알고리즘 공략법</h3>
@@ -377,6 +406,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbClose" aria-label="닫기">✕</button><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></div>
+<div class="lb" id="vlb" role="dialog" aria-label="영상 재생"><button id="vlbClose" aria-label="닫기">✕</button><div id="vlbBox"></div></div>
 
 <script>
 var steps=[
@@ -457,6 +487,30 @@ function closeLb(){lb.classList.remove('on')}
 document.getElementById('lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+/* AI 영상정보 : data/videos.json 맨 위에 한 줄 추가하면 새 영상이 첫 번째로 나옵니다 */
+(function(){
+ var sec=document.getElementById('videos'),grid=document.getElementById('videoGrid'),more=document.getElementById('videoMore'),
+  box=document.getElementById('vlbBox'),v=document.getElementById('vlb'),last=null,STEP=8,shown=STEP,list=[];
+ function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function draw(){
+  grid.innerHTML=list.slice(0,shown).map(function(x){var id=encodeURIComponent(x.id);
+   return '<article class="vcard"><button class="vthumb" type="button" data-id="'+id+'" data-title="'+esc(x.title)+'" aria-label="'+esc(x.title)+' 재생"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/oar2.jpg" data-alt="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><i></i></button>'
+   +'<div class="mono">'+esc(x.tag)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.note)+'</p>'
+   +'<a class="src" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">'+esc(x.channel)+' · 유튜브에서 보기</a></article>'}).join('');
+  grid.querySelectorAll('img').forEach(function(m){m.onerror=function(){m.onerror=null;m.src=m.dataset.alt}});
+  more.hidden=shown>=list.length;
+ }
+ function close(){if(!v.classList.contains('on'))return;v.classList.remove('on');box.innerHTML='';if(last)last.focus()}
+ fetch('data/videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){list=d;if(!d.length)return;sec.hidden=false;draw();if(location.hash==='#videos')sec.scrollIntoView()}).catch(function(){});
+ more.addEventListener('click',function(){shown+=STEP;draw()});
+ grid.addEventListener('click',function(e){var b=e.target.closest('.vthumb');if(!b)return;last=b;
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0" title="'+esc(b.dataset.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  v.classList.add('on');document.getElementById('vlbClose').focus()});
+ document.getElementById('vlbClose').addEventListener('click',close);
+ v.addEventListener('click',function(e){if(e.target===v)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
 </script>
 </body>
 </html>
