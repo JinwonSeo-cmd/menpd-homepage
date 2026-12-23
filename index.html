@@ -171,6 +171,10 @@ h2,.glass h3,.photocard .cap h3,.uicard h3,.course-head h3,.book h3{word-break:k
 .vthumb i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62)}
 .vthumb i::after{content:"";position:absolute;left:22px;top:17px;border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .vthumb:focus-visible{outline:3px solid var(--iris);outline-offset:3px}
+.vthumb.ig{display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px;background:linear-gradient(160deg,#1c2b4a,#5b2a5e 55%,#d9653b);color:#fff;text-decoration:none}
+.vthumb.ig span{font-size:13px;font-weight:700;opacity:.9}
+.vthumb.ig b{font-size:clamp(20px,2.1vw,26px);line-height:1.35;word-break:keep-all}
+.vthumb.ig i{top:62%}
 .vcard .mono{color:var(--fog);margin-top:18px}
 .vcard h3{font-size:20px;line-height:1.4;margin:8px 0 6px;word-break:keep-all}
 .vcard p{margin:0;font-size:14px;word-break:keep-all}
@@ -488,13 +492,17 @@ document.getElementById('lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
 
-/* AI 영상정보 : data/videos.json 맨 위에 한 줄 추가하면 새 영상이 첫 번째로 나옵니다 */
+/* AI 영상정보 : data/videos.json 맨 위에 한 줄 추가하면 새 영상이 첫 번째로 나옵니다. 인스타 릴스는 "type":"instagram"과 표지 글 "cover"를 함께 적습니다 */
 (function(){
  var sec=document.getElementById('videos'),grid=document.getElementById('videoGrid'),more=document.getElementById('videoMore'),
   box=document.getElementById('vlbBox'),v=document.getElementById('vlb'),last=null,STEP=8,shown=STEP,list=[];
  function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function draw(){
   grid.innerHTML=list.slice(0,shown).map(function(x){var id=encodeURIComponent(x.id);
+   if(x.type==='instagram'){var u='https://www.instagram.com/reel/'+id+'/';
+    return '<article class="vcard"><a class="vthumb ig" href="'+u+'" target="_blank" rel="noopener" aria-label="'+esc(x.title)+' — 인스타그램에서 보기"><b>'+esc(x.cover||x.title)+'</b><i></i><span>인스타그램 릴스 ↗</span></a>'
+    +'<div class="mono">'+esc(x.tag)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.note)+'</p>'
+    +'<a class="src" href="'+u+'" target="_blank" rel="noopener">'+esc(x.channel)+' · 인스타그램에서 보기</a></article>'}
    return '<article class="vcard"><button class="vthumb" type="button" data-id="'+id+'" data-title="'+esc(x.title)+'" aria-label="'+esc(x.title)+' 재생"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/oar2.jpg" data-alt="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><i></i></button>'
    +'<div class="mono">'+esc(x.tag)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.note)+'</p>'
    +'<a class="src" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">'+esc(x.channel)+' · 유튜브에서 보기</a></article>'}).join('');
@@ -504,7 +512,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
  function close(){if(!v.classList.contains('on'))return;v.classList.remove('on');box.innerHTML='';if(last)last.focus()}
  fetch('data/videos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){list=d;if(!d.length)return;sec.hidden=false;draw();if(location.hash==='#videos')sec.scrollIntoView()}).catch(function(){});
  more.addEventListener('click',function(){shown+=STEP;draw()});
- grid.addEventListener('click',function(e){var b=e.target.closest('.vthumb');if(!b)return;last=b;
+ grid.addEventListener('click',function(e){var b=e.target.closest('.vthumb');if(!b||!b.dataset.id)return;last=b;
   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&playsinline=1&rel=0" title="'+esc(b.dataset.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   v.classList.add('on');document.getElementById('vlbClose').focus()});
  document.getElementById('vlbClose').addEventListener('click',close);
