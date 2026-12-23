@@ -1,8 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="images/apple-touch-icon.png">
 <title>서진원(멘피디) | 와이컨텐츠</title>
 <meta name="description" content="와이컨텐츠 대표 서진원(멘피디)의 강의, 저서, 자료실 페이지">
 <meta property="og:type" content="website">
@@ -17,573 +19,422 @@
 <link rel="canonical" href="https://menpd.com/">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/studio-dark.css?v=20261203a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&display=swap">
-<link rel="stylesheet" href="css/impossible.css?v=20261220a">
-<noscript><style>.loader{display:none}.pre-in .hero-title .ln>span,.rv .ln>span{transform:none!important}.pre-in .hero-meta,.pre-in .hero-actions,.pre-in .hero-ctrl{opacity:1!important;transform:none!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&family=Roboto+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --obsidian:#0f1011; --abyss:#090a0b; --graphite:#2e2e2e; --steel:#3f4041;
+ --silver:#cacaca; --fog:#8a8b8b; --ash:#b6b6b8; --cloud:#f5f5f7; --pure:#fff;
+ --iris:#847dff; --orchid:#dd90d8; --peri:#90b8f0; --cyan:#00b3dd; --pale:#d1c9ff; --deep:#4b49aa;
+ --line:rgba(255,255,255,.13);
+ --serif:"Noto Serif KR",serif; --sans:Inter,"Noto Sans KR",sans-serif; --mono:"Roboto Mono",monospace;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:var(--ash);font-family:var(--sans);font-size:16px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+h1,h2,h3{color:var(--cloud);font-family:var(--serif);font-weight:300;margin:0}
+h2{font-size:clamp(38px,5.6vw,68px);line-height:1.12;letter-spacing:-.02em;text-align:center}
+h2 em,h1 em{font-family:"Playfair Display",var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+h2 .u{box-shadow:inset 0 -2px 0 var(--cloud)}
+.lead{max-width:620px;margin:26px auto 0;text-align:center;font-size:18px;line-height:1.65;color:var(--ash)}
+.lead b{color:var(--cloud);font-weight:500}
+section{padding:120px 0 20px}
+.kicker{text-align:center;color:var(--fog);margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pure);color:#000;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px;border-radius:8px;border:1px solid #fff;min-height:48px;transition:.2s}
+.btn:hover{background:var(--silver)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* HERO — inset photo panel like Origin */
+.hero{padding:18px 18px 0}
+.panel{position:relative;border-radius:24px;overflow:hidden;min-height:96svh;background:#111}
+.panel>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52),rgba(0,0,0,.28) 38%,rgba(0,0,0,.18) 62%,rgba(0,0,0,.72));}
+header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 28px;background:rgba(10,10,11,.28);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.10)}
+.logo{color:#fff;font-family:var(--serif);font-size:21px;white-space:nowrap}
+.logo small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.75);margin-left:8px}
+nav{display:flex;gap:6px}
+nav a{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#fff;padding:10px 14px;border-radius:8px;background:rgba(255,255,255,.10);min-height:36px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.2)}
+.hright{display:flex;align-items:center;gap:18px}
+.hright .login{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:#fff;text-transform:uppercase;padding:10px 2px}
+.hright .btn{padding:12px 18px;min-height:44px}
+.hero-copy{position:relative;z-index:3;text-align:center;padding:170px 24px 0}
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:9999px;padding:9px 18px;backdrop-filter:blur(12px)}
+h1{font-size:clamp(38px,7.6vw,98px);line-height:1.12;letter-spacing:-.025em;color:#fff;margin-top:34px;text-shadow:0 2px 30px rgba(0,0,0,.35);word-break:keep-all}
+h2,.glass h3,.photocard .cap h3,.uicard h3,.course-head h3,.book h3{word-break:keep-all}
+.hero-sub{max-width:460px;margin:30px auto 0;color:rgba(255,255,255,.92);font-size:17px;line-height:1.65}
+.hero-cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* glass result card overlapping bottom */
+.glass{position:relative;z-index:3;max-width:760px;margin:64px auto -10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:30px 34px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);text-align:left;color:#fff}
+.glass .mono{color:rgba(255,255,255,.78)}
+.glass h3{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:12px 0 8px;color:#fff}
+.glass p{margin:0;color:rgba(255,255,255,.85);font-size:15px}
+.outputs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.outputs span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.35);border-radius:9999px;padding:7px 12px}
+.outputs i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px}
+.hero-cap{position:relative;z-index:3;text-align:center;color:rgba(255,255,255,.8);padding:26px 20px 34px}
+
+/* trust */
+.trust{padding:84px 0 10px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:54px;text-align:left}
+.stat{background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:32px}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.15;color:var(--cloud)}
+.stat span{color:var(--ash);font-size:14px}
+.clients{margin-top:56px;color:var(--fog)}
+.clients .names{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 34px;color:rgba(255,255,255,.82);font-size:17px;font-weight:400}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:64px}
+.step{background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:32px;min-height:230px;display:flex;flex-direction:column}
+.step .mono{color:var(--fog)}
+.step h3{font-size:30px;margin:auto 0 8px;padding-top:56px}
+.step p{margin:0;font-size:15px}
+.step.demo{border-style:dashed}
+.signal{height:2px;background:linear-gradient(90deg,var(--cyan),var(--iris),var(--orchid));border-radius:2px;margin-top:18px;opacity:.9}
+.note{text-align:center;margin-top:26px;color:var(--fog);font-size:14px}
+
+/* bento pairs */
+.bento{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:64px}
+.bento.reverse{grid-template-columns:.85fr 1.15fr}
+.photocard{position:relative;border-radius:24px;overflow:hidden;min-height:520px}
+.photocard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photocard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.78))}
+.photocard .cap{position:absolute;z-index:2;left:32px;right:32px;bottom:30px;color:#fff}
+.photocard .cap h3{color:#fff;font-size:34px;line-height:1.25;margin:10px 0 6px}
+.photocard .cap p{margin:0;color:rgba(255,255,255,.85);font-size:15px}
+.uicard{background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column}
+.uicard h3{font-size:32px;line-height:1.3;margin:14px 0 10px}
+.uicard>p{margin:0;font-size:15px}
+.ui{margin-top:auto;padding-top:34px}
+.ui .row{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid var(--line);font-size:14px}
+.ui .row b{color:var(--cloud);font-weight:500;text-align:right}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:9px;vertical-align:1px}
+
+/* curriculum tabs */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:52px}
+.tabs button{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--ash);border:1px solid var(--line);border-radius:8px;padding:13px 20px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:#fff;color:#000;border-color:#fff;font-weight:500}
+.course{display:none;margin-top:28px;background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:44px}
+.course.on{display:block}
+.course-head{display:grid;grid-template-columns:170px 1fr 280px;gap:36px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.course-head .big{font-family:var(--serif);font-size:64px;line-height:1;color:var(--cloud)}
+.course-head .big small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--fog);margin-top:14px;text-transform:uppercase}
+.course-head h3{font-size:38px;line-height:1.25;margin-bottom:14px}
+.course-head p{margin:0 0 10px;font-size:15px}
+.meta div{padding:14px 0;border-top:1px solid var(--line)}
+.meta div:first-child{border-top:0;padding-top:2px}
+.meta .mono{color:var(--fog)} .meta b{display:block;color:var(--cloud);font-weight:500;margin-top:5px;font-size:15px}
+.rows .r{display:grid;grid-template-columns:170px 1fr 240px;gap:30px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.rows .r:last-child{border-bottom:0}
+.rows .mono{color:var(--fog);padding-top:6px}
+.rows h4{margin:0 0 5px;color:var(--cloud);font-size:20px;font-weight:500}
+.rows p{margin:0;font-size:14px}
+.rows .make{color:var(--cloud);font-size:15px;padding-top:4px}
+.foot-note{color:var(--fog);font-size:14px;margin:20px 0 0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:60px}
+.gallery figure{margin:0;border-radius:24px;overflow:hidden;position:relative;cursor:pointer;background:#111}
+.gallery img{width:100%;height:280px;object-fit:cover;transition:.35s}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:64px}
+.review .stars{color:#f5c518;letter-spacing:4px;font-size:14px}
+.review blockquote{margin:20px 0 18px;font-family:var(--serif);font-size:23px;line-height:1.55;color:var(--cloud)}
+.review cite{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--fog)}
+
+/* book silver inverted (1 of 2 max) */
+.book{margin-top:70px;background:var(--silver);border-radius:30px;padding:44px;display:grid;grid-template-columns:220px 1fr;gap:44px;color:#222}
+.book img{border-radius:12px;width:100%}
+.book .mono{color:#555}
+.book h3{color:#000;font-size:clamp(30px,4vw,44px);line-height:1.25;margin:14px 0}
+.book p{color:#333;margin:0 0 18px}
+.book ul{margin:0;padding:0;list-style:none;color:#222}
+.book li{padding:9px 0;border-top:1px solid rgba(0,0,0,.16);font-size:15px}
+
+/* closing */
+.closing{padding:110px 18px 18px}
+.closing .panel{min-height:82svh}
+.closing .hero-copy{padding-top:150px}
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:64px}
+.process div{background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:28px}
+.process b{display:block;color:var(--cloud);font-weight:500;margin:16px 0 6px}
+.process p{margin:0;font-size:14px}
+footer{padding:70px 0 90px;text-align:center;color:var(--fog);font-size:14px}
+footer .logo{margin-bottom:16px}
+footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;display:inline-block}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-height:84svh;border-radius:16px}
+.lb button{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:8px;background:#fff;color:#000;border:0;font-size:20px;cursor:pointer}
+.lb figcaption{position:absolute;bottom:28px;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+@media(max-width:900px){
+ nav,.hright .login{display:none}
+ section{padding-top:88px}
+ .stats,.steps{grid-template-columns:1fr 1fr}
+ .bento,.bento.reverse{grid-template-columns:1fr}
+ .photocard{min-height:420px}
+ .course{padding:28px 22px}
+ .course-head{grid-template-columns:1fr;gap:20px}
+ .rows .r{grid-template-columns:1fr;gap:6px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .reviews{grid-template-columns:1fr;gap:40px}
+ .book{grid-template-columns:1fr;padding:30px 24px}
+ .book img{max-width:220px}
+ .process{grid-template-columns:1fr 1fr}
+ .hero{padding:10px 10px 0}.closing{padding:80px 10px 10px}
+ .hero-copy{padding-top:132px}
+ .glass{margin:44px 16px 0;padding:26px 22px}
+ header{padding:16px 18px}
+}
+@media(max-width:520px){.stats,.steps,.process{grid-template-columns:1fr}.gallery img{height:210px}.hright .btn{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body class="pre-in">
+<body>
 
-<a class="skip-link" href="#lecture">본문으로 건너뛰기</a>
-
-<!-- ============ 로딩 화면 ============ -->
-<div class="loader" id="loader" aria-hidden="true">
-  <p class="loader-mark">멘피디 <i>AI</i></p>
-  <p class="loader-note">와이컨텐츠 서진원</p>
-  <p class="loader-count" id="loaderCount">000</p>
+<div class="hero">
+ <div class="panel">
+  <img class="bg" src="images/site-photo-12.jpg" alt="농협 양재 연수원 강의 현장">
+  <header>
+    <a class="logo" href="#">멘피디<small>MENPD AI</small></a>
+    <nav>
+      <a href="#curriculum">커리큘럼</a><a href="#field">현장</a><a href="#reviews">후기</a><a href="#contact">문의</a>
+    </nav>
+    <div class="hright"><a class="login" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="btn" href="#contact">강의 문의하기 →</a></div>
+  </header>
+  <div class="hero-copy">
+    <span class="chip">기관 · 기업 생성형 AI 실무 교육</span>
+    <h1>새로운 <em>AI</em> 세계를<br>소개하는<br>일을 합니다</h1>
+    <p class="hero-sub">수업이 끝나면 보고서, 포스터, 숏폼과<br>우리 조직의 AI 봇이 남습니다.</p>
+    <div class="hero-cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform" target="_blank" rel="noopener">강의 문의하기 →</a><a class="btn ghost" href="#curriculum">커리큘럼 보기</a></div>
+    <div class="glass">
+      <div class="mono">수업이 끝나면 남는 것</div>
+      <h3>듣고 끝나는 강의가 아닙니다.<br>직접 만들고, 봇까지 가져갑니다.</h3>
+      <p>같은 과제를 말로만 시켰을 때와 지침·샘플을 넣었을 때, 결과가 어떻게 달라지는지 손으로 익힙니다.</p>
+      <div class="outputs">
+        <span><i style="background:var(--cyan)"></i>보고서</span>
+        <span><i style="background:var(--iris)"></i>포스터</span>
+        <span><i style="background:var(--orchid)"></i>숏폼</span>
+        <span><i style="background:var(--peri)"></i>조직의 AI 봇</span>
+      </div>
+    </div>
+    <div class="hero-cap mono">농협 양재 연수원 강의 현장</div>
+  </div>
+ </div>
 </div>
 
-<!-- ============ 헤더 ============ -->
-<header class="top" id="top">
-  <a class="brand" href="#home">멘피디 <i>AI</i></a>
+<div class="wrap">
+ <div class="trust">
+  <div class="mono" style="color:var(--fog)">왜 멘피디인가</div>
+  <div class="stats">
+    <div class="stat"><b>300회 이상</b><span>기관·기업 강의</span></div>
+    <div class="stat"><b>2016년부터</b><span>콘텐츠 기업 와이컨텐츠 운영</span></div>
+    <div class="stat"><b>12만 팔로워</b><span>인스타그램 · 릴스 최고 800만 회</span></div>
+    <div class="stat"><b>예스24 베스트셀러</b><span>인스타그램 릴스 &amp; 알고리즘 공략법</span></div>
+  </div>
+  <div class="clients">
+    <div class="mono">출강한 곳</div>
+    <div class="names"><span>법무부</span><span>국토교통부</span><span>문화체육관광부</span><span>국방부</span><span>중소벤처기업부</span><span>환경부</span><span>국민연금공단</span><span>SBA</span><span>한국능률협회</span><span>농협</span><span>LG유플러스</span><span>현대</span><span>삼성</span><span>굽네치킨</span><span>KLPGA</span><span>한양대학교</span></div>
+  </div>
+ </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>생성형 AI</span><span>+</span><span>업무 자동화</span><span>×</span><span>맞춤 봇</span><span>+</span><span>숏폼</span><span>×</span><span>카드뉴스</span><span>+</span><span>AX</span><span>×</span>
-      <span>생성형 AI</span><span>+</span><span>업무 자동화</span><span>×</span><span>맞춤 봇</span><span>+</span><span>숏폼</span><span>×</span><span>카드뉴스</span><span>+</span><span>AX</span><span>×</span>
+ <section id="steps">
+  <div class="kicker mono">생성의 7단계</div>
+  <h2>툴을 아는 것으로는<br><span class="u">충분하지 않습니다</span></h2>
+  <p class="lead">우리 조직의 워크플로우에 맞는 세부적인 적용 방법이 <b>AX의 핵심</b>입니다. 모든 과정은 생성의 7단계를 한 칸씩 올라갑니다. 위로 갈수록 손이 덜 가고, 결과가 일정해지고, 다른 사람이 대신 쓸 수 있게 됩니다.</p>
+  <div class="steps" id="stepGrid"></div>
+  <p class="note">1~5단계는 수업에서 직접 실습합니다 · 6~7단계는 시연으로 보여드립니다</p>
+ </section>
+
+ <section>
+  <div class="kicker mono">만드는 것</div>
+  <h2>말로 시키는 <em>AI</em>에서<br>일을 맡기는 <em>AI</em>까지</h2>
+  <div class="bento">
+    <div class="photocard"><img src="images/site-photo-6.jpg" alt="제주 국토인재개발원 강의 현장"><div class="cap"><div class="mono">현장 · 제주 국토인재개발원</div><h3>수업 시간 안에<br>직접 만듭니다</h3><p>글, 그림, 노래, 영상을 미션 하나씩 직접 만들어 봅니다.</p></div></div>
+    <div class="uicard"><div class="mono" style="color:var(--fog)">실습 결과물</div><h3>네 가지 결과물이<br>손에 남습니다</h3><p>기관의 로고, 캐릭터, 실제 업무 주제로 실습을 다시 짭니다.</p>
+      <div class="ui">
+        <div class="row"><span><i class="dot" style="background:var(--cyan)"></i>글</span><b>보고서 · 기획안 · 대본 · 요약</b></div>
+        <div class="row"><span><i class="dot" style="background:var(--iris)"></i>이미지</span><b>포스터 · 카드뉴스 · 썸네일</b></div>
+        <div class="row"><span><i class="dot" style="background:var(--orchid)"></i>오디오</span><b>배경음악 · 나레이션</b></div>
+        <div class="row"><span><i class="dot" style="background:var(--peri)"></i>영상</span><b>숏폼 · 홍보 영상</b></div>
+      </div>
     </div>
   </div>
-
-  <nav class="top-nav" aria-label="주요 메뉴">
-    <a href="#lecture">커리큘럼</a>
-    <a href="#photos">현장</a>
-    <a href="#reviews">후기</a>
-    <a href="#contact">문의</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
-      <span></span><span></span>
-    </button>
-  </nav>
-</header>
-
-<!-- ============ 전체 메뉴 ============ -->
-<div class="menu" id="menu">
-  <div class="menu-grid">
-    <div class="menu-big">
-      <h2>둘러보기</h2>
-      <a href="#lecture">커리큘럼</a>
-      <a href="#method">수업 방식</a>
-      <a href="#photos">현장 사진</a>
-      <a href="#portfolio-videos">작업물 예시</a>
-      <a href="#reviews">강의후기</a>
-      <a href="#book">저서</a>
-      <a href="#contact">문의</a>
+  <div class="bento reverse">
+    <div class="uicard"><div class="mono" style="color:var(--fog)">수업은 이렇게 다릅니다</div><h3>말로 시키기에서<br>끝내지 않습니다</h3><p>누가 시켜도 같은 품질이 나오도록, 지침과 샘플을 넣어 AI에게 일하는 방식을 가르치는 단계까지 갑니다. 사전 설문으로 수강생 수준을 먼저 확인하고, 기관 전용 수업 페이지를 만들어 드립니다.</p>
+      <div class="ui">
+        <div class="row"><span>방법</span><b>생성의 7단계 · 프롬프트 7요소(PE7)</b></div>
+        <div class="row"><span>도구</span><b>ChatGPT · Claude · Gemini · 캡컷</b></div>
+        <div class="row"><span>자료</span><b>기관 전용 수업 페이지 · 복습 게임</b></div>
+      </div>
     </div>
-    <div class="menu-list">
-      <h2>수강생</h2>
-      <a href="moj-prep.html">법무부 준비사항</a>
-      <a href="kma-prep.html">KMA 준비사항</a>
-      <a href="sba-prep.html">SBA 준비사항</a>
-      <a href="molit-prep.html">국토부 준비사항</a>
-      <a href="prep.html">준비자료</a>
-      <a href="resources.html">자료실</a>
-      <a href="board.html">게시판</a>
-      <a href="#refer">회사에 추천하기</a>
-    </div>
-    <div class="menu-list">
-      <h2>더 보기</h2>
-      <a href="#dynamic-book">동적교재</a>
-      <a href="https://sadarischool.com/" target="_blank" rel="noopener">사다리스쿨</a>
-      <a href="korea-guide-ja/" target="_blank" rel="noopener">韓国グルメと文化体験ガイド</a>
-    </div>
+    <div class="photocard"><img src="images/site-photo-10.jpg" alt="LG유플러스 강의 현장"><div class="cap"><div class="mono">현장 · LG유플러스</div><h3>실제 업무 도구로<br>실습합니다</h3><p>기관에서 쓸 수 있는 도구에 맞춰 구성합니다.</p></div></div>
   </div>
-</div>
+ </section>
 
-<main>
+ <section id="curriculum">
+  <div class="kicker mono">Menpd AI</div>
+  <h2>과정별 커리큘럼</h2>
+  <p class="lead">아래는 실제로 진행한 순서입니다. 목록에 없는 주제와 시간도 됩니다.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="courses"></div>
+ </section>
 
-<!-- ============ 1. 히어로: 현장 사진 슬라이드 ============ -->
-<!-- 슬라이드를 늘리려면 .hero-slide 블록을 복사하고 사진 경로와 data-place(기관명)만 바꾸면 됩니다.
-     첫 장에 영상을 쓰려면 <img> 대신 <video class="hero-media" src="..." muted playsinline autoplay loop poster="..."></video> 를 넣습니다. -->
-<section class="hero" id="home" aria-label="강의 현장">
-  <div class="hero-slide is-on" data-place="농협 양재 연수원">
-    <img class="hero-media" src="images/site-photo-12.jpg" alt="농협 양재 연수원 강의 현장" style="object-position:50% 55%">
+ <section id="field">
+  <div class="kicker mono">현장</div>
+  <h2>강의 현장에서 담은 사진</h2>
+  <p class="lead">중앙부처, 공공기관, 기업, 대학에서 만난 현장입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+  <div class="gallery" id="gallery"></div>
+ </section>
+
+ <section id="reviews">
+  <div class="kicker mono">후기</div>
+  <h2>수강생의 말</h2>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div><blockquote>“압도적인 강의력! 단번에 이해되는 실전 AI 지식이었습니다!”</blockquote><cite>국토부 · 김OO 과장</cite></div>
+    <div class="review"><div class="stars">★★★★★</div><blockquote>“8시간이 꽉 찬 구성이었습니다. 이론부터 실전까지 정말 꽉 찼어요”</blockquote><cite>문체부 · 강OO 주무관</cite></div>
+    <div class="review"><div class="stars">★★★★★</div><blockquote>“강의에서 돌아오자 마자 전파교육했습니다. 앞으로 일이 쉬워질 것 같아요”</blockquote><cite>대구교통관리공단 · 손OO 대리</cite></div>
   </div>
-  <div class="hero-slide" data-place="제주 국토인재개발원">
-    <img class="hero-media" src="images/site-photo-6.jpg" alt="제주 국토인재개발원 강의 현장" style="object-position:50% 58%">
-  </div>
-  <div class="hero-slide" data-place="LG유플러스">
-    <img class="hero-media" src="images/site-photo-10.jpg" alt="LG유플러스 강의 현장" style="object-position:50% 62%">
-  </div>
-  <div class="hero-slide" data-place="국방부">
-    <img class="hero-media" src="images/site-photo-11.jpg" alt="국방부 강의 현장" style="object-position:50% 48%">
-  </div>
-  <div class="hero-slide" data-place="한양대학교">
-    <img class="hero-media" src="images/site-photo-8.jpg" alt="한양대학교 강의 현장" style="object-position:50% 50%">
-  </div>
-  <div class="hero-shade"></div>
-
-  <div class="hero-body">
-    <h1 class="hero-title">
-      <span class="ln"><span>새로운 AI 세계를</span></span>
-      <span class="ln"><span>소개하는 일을 합니다</span></span>
-    </h1>
-    <p class="hero-lead">기관과 기업을 위한 생성형 AI 실무 교육. 수업이 끝나면 보고서, 포스터, 숏폼과 우리 조직의 AI 봇이 남습니다.</p>
-    <div class="hero-meta">
-      <span class="hero-tag">강의 현장</span>
-      <p class="hero-place" id="heroPlace" aria-live="polite"><span>농협 양재 연수원</span></p>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">강의 문의하기</a>
-      <a class="btn" href="#lecture">커리큘럼 보기</a>
-    </div>
-  </div>
-
-  <div class="hero-ctrl">
-    <p class="hero-count"><b id="heroNow">01</b> / 05</p>
-    <div class="hero-bar" id="heroBar" aria-hidden="true"><i></i></div>
-    <div class="hero-arrows">
-      <button type="button" id="heroPrev" aria-label="이전 사진">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 1 3 7l6 6"/></svg>
-      </button>
-      <button type="button" id="heroNext" aria-label="다음 사진">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 1 6 6-6 6"/></svg>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 2. 수강생 바로가기 ============ -->
-<nav class="quick" aria-label="수강생 바로가기">
-  <div class="quick-in wrap">
-    <span class="quick-label">수강생 바로가기</span>
-    <a href="kma-prep.html">KMA</a>
-    <a href="moj-prep.html">법무부</a>
-    <a href="sba-prep.html">SBA</a>
-    <a href="molit-prep.html">국토부</a>
-    <a href="prep.html">준비자료</a>
-    <a href="resources.html">자료실</a>
-    <a href="board.html">게시판</a>
-    <a href="#refer">회사에 추천하기</a>
-  </div>
-</nav>
-
-<!-- ============ 3. 소개 ============ -->
-<section class="sec wrap" id="about">
-  <div class="split">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>툴을 아는 것으로는</span></span>
-      <span class="ln"><span>충분하지 않습니다</span></span>
-    </h2>
-    <p class="lead">우리 조직의 워크플로우에 맞는 세부적인 적용 방법이 <strong>AX의 핵심</strong>입니다. 여러분의 이야기를 들려주세요.</p>
-  </div>
-  <ul class="facts">
-    <li><b>300회 이상</b><span>기관·기업 강의</span></li>
-    <li><b>2016년부터</b><span>콘텐츠 기업 와이컨텐츠 운영</span></li>
-    <li><b>12만 팔로워</b><span>인스타그램 · 릴스 최고 800만 회</span></li>
-    <li><b>예스24 베스트셀러</b><span>인스타그램 릴스 &amp; 알고리즘 공략법</span></li>
-  </ul>
-</section>
-
-<!-- ============ 4. 커리큘럼 ============ -->
-<!-- 내용은 실제 교안(국토부 4시간 · 법무부 5회차 · SBA 3주)에서 가져왔습니다.
-     과정을 추가하려면 <article class="course"> 블록을 복사해 고치면 됩니다. -->
-<section class="sec sec-alt wrap" id="lecture">
-  <div class="split sec-head">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>말로 시키는 AI에서</span></span>
-      <span class="ln"><span>일을 맡기는 AI까지</span></span>
-    </h2>
-    <p class="lead">모든 과정은 <strong>생성의 7단계</strong>를 한 칸씩 올라갑니다. 위로 갈수록 손이 덜 가고, 결과가 일정해지고, 다른 사람이 대신 쓸 수 있게 됩니다.</p>
-  </div>
-
-  <ol class="ladder" aria-label="생성의 7단계">
-    <li style="--i:0"><b>말로</b><span>그냥 말로 시킵니다</span></li>
-    <li style="--i:1"><b>샘플</b><span>샘플을 주고 시킵니다</span></li>
-    <li style="--i:2"><b>프롬프팅</b><span>제대로 쓰거나 AI에게 대신 쓰게 합니다</span></li>
-    <li style="--i:3"><b>지침 문서</b><span>지침과 지식을 문서(MD)로 주고 시킵니다</span></li>
-    <li style="--i:4"><b>봇</b><span>봇에 고정해 반복해서 씁니다</span></li>
-    <li style="--i:5" class="is-demo"><b>자동화 연결</b><span>다른 프로그램과 이어 붙입니다</span></li>
-    <li style="--i:6" class="is-demo"><b>바이브 코딩</b><span>프로그램과 서비스를 만듭니다</span></li>
-  </ol>
-  <p class="ladder-note"><span class="key key-do"></span>1~5단계는 수업에서 직접 실습합니다 <span class="key key-demo"></span>6~7단계는 시연으로 보여드립니다</p>
-
-  <ul class="kinds" aria-label="다루는 콘텐츠">
-    <li><b>글</b><span>보고서 · 기획안 · 대본 · 요약</span></li>
-    <li><b>이미지</b><span>포스터 · 카드뉴스 · 캐릭터 · 썸네일</span></li>
-    <li><b>오디오</b><span>배경음악 · 나레이션</span></li>
-    <li><b>영상</b><span>숏폼 · 홍보 영상</span></li>
-  </ul>
-
-  <div class="split sec-head" style="margin-top:clamp(84px,10vw,150px)">
-    <h2 class="h-lg rv"><span class="ln"><span>과정별 커리큘럼</span></span></h2>
-    <p class="lead">듣고 끝나는 강의가 아닙니다. 수업 시간 안에 직접 만들고, <strong>그 일을 대신해 줄 AI 봇까지</strong> 가져갑니다. 아래는 실제로 진행한 순서입니다.</p>
-  </div>
-
-  <div class="courses">
-
-    <!-- ⓪ 특강 -->
-    <article class="course">
-      <div class="course-head">
-        <p class="course-format"><b>특강</b><span>1~2시간</span></p>
-        <div class="course-main">
-          <h3>생성형 AI로의 초대</h3>
-          <p>짧은 시간에 생성형 AI의 전체 지도를 보여 드립니다. 같은 과제를 말로만 시켰을 때와 단계를 올렸을 때 결과가 어떻게 달라지는지 눈앞에서 비교하고, 2시간이면 첫 봇까지 만들어 봅니다.</p>
-          <p class="course-fit">전 직원 대상 교육, 워크숍과 세미나의 한 순서에 맞습니다.</p>
-        </div>
-        <div class="course-side">
-          <dl>
-            <dt>구성 기준</dt><dd>법무부 중급과정 1회차 (2시간)</dd>
-            <dt>다른 특강 주제</dt><dd>인스타그램 알고리즘 (1시간)</dd>
-          </dl>
-          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&amp;entry.1941978790=%ED%8A%B9%EA%B0%95%20%C2%B7%20%EC%83%9D%EC%84%B1%ED%98%95%20AI%EB%A1%9C%EC%9D%98%20%EC%B4%88%EB%8C%80" target="_blank" rel="noopener">이 과정으로 문의</a>
-        </div>
-      </div>
-      <div class="ctable">
-        <p class="ctable-head"><span>순서</span><span>다루는 내용</span><span>만드는 것</span></p>
-        <ol>
-          <li><b>지도</b><div><strong>생성형 AI 한눈에 보기</strong><span>콘텐츠와 생성형 AI의 4대 분류, 채팅형 AI 5종 비교</span></div><em>전체 그림</em></li>
-          <li><b>핵심</b><div><strong>생성의 7단계</strong><span>말로 시키기부터 봇까지. 단계가 올라갈수록 결과가 어떻게 달라지는지 비교</span></div><em>단계별 결과 비교</em></li>
-          <li><b>실습</b><div><strong>프롬프트 7요소와 첫 봇</strong><span>프롬프트 7요소(PE7)로 제대로 시키기, 지침과 지식을 넣은 첫 봇 만들기</span></div><em>첫 번째 봇</em></li>
-        </ol>
-        <p class="ctable-note">2시간 기준입니다. 1시간 특강은 실습을 줄이고 시연 중심으로 진행합니다.</p>
-      </div>
-    </article>
-
-    <!-- ① 하루 과정 -->
-    <article class="course">
-      <div class="course-head">
-        <p class="course-format"><b>하루</b><span>4~7시간</span></p>
-        <div class="course-main">
-          <h3>업무에 바로 쓰는 생성형 AI</h3>
-          <p>글, 그림, 노래, 영상을 미션 하나씩 직접 만듭니다. 같은 과제를 ‘말로만 시켰을 때’와 ‘지침과 샘플을 넣었을 때’로 비교해, 결과가 달라지는 이유를 손으로 익힙니다.</p>
-          <p class="course-fit">AI를 업무에 처음 들이는 부서와 기관에 맞습니다.</p>
-        </div>
-        <div class="course-side">
-          <dl>
-            <dt>운영 사례</dt><dd>국토교통부 4시간 과정</dd>
-            <dt>하루 과정의 다른 주제</dt><dd>AI 숏폼 콘텐츠 기획부터 제작까지, 인스타그램 성장 전략 (한국능률협회 공개교육 운영)</dd>
-          </dl>
-          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&amp;entry.1941978790=%ED%95%98%EB%A3%A8%20%EA%B3%BC%EC%A0%95%20%C2%B7%20%EC%97%85%EB%AC%B4%EC%97%90%20%EB%B0%94%EB%A1%9C%20%EC%93%B0%EB%8A%94%20%EC%83%9D%EC%84%B1%ED%98%95%20AI" target="_blank" rel="noopener">이 과정으로 문의</a>
-        </div>
-      </div>
-      <div class="ctable">
-        <p class="ctable-head"><span>순서</span><span>다루는 내용</span><span>만드는 것</span></p>
-        <ol>
-          <li><b>이해</b><div><strong>지도 먼저 보기</strong><span>콘텐츠 4대 분류, 생성형 AI 4대 분류, 생성의 7단계, 채팅형 AI 5종 비교</span></div><em>전체 그림</em></li>
-          <li><b>준비</b><div><strong>로그인과 기본 조작</strong><span>앱 5개 로그인, 복사·붙여넣기 연습, 파일 첨부. 처음 쓰는 분도 여기서 맞춥니다</span></div><em>실습 준비</em></li>
-          <li><b>미션 1 · 글</b><div><strong>보고서</strong><span>말로 시키기, 같은 채팅에 지침 문서를 넣고 다시 시키기, 두 결과 비교</span></div><em>보고서 (PDF · HTML)</em></li>
-          <li><b>미션 2 · 그림</b><div><strong>포스터</strong><span>말로 시키기, 샘플 한 장을 넣고 다시 시키기, 기관 로고 넣기</span></div><em>포스터</em></li>
-          <li><b>미션 3 · 노래</b><div><strong>캠페인송</strong><span>키워드 5개로 뽑기, 우리 상황에 맞는 프롬프트를 받아 다시 뽑기</span></div><em>캠페인송 1곡</em></li>
-          <li><b>미션 4 · 영상</b><div><strong>홍보 영상</strong><span>캐릭터 시트 받기, 3장면 구성, 캐릭터가 말하는 영상 만들기</span></div><em>홍보 영상</em></li>
-        </ol>
-        <p class="ctable-note">국토교통부 4시간 진행안 기준입니다. 7시간으로 늘리면 프롬프트 7요소(PE7)와 첫 봇 만들기까지 다룹니다.</p>
-      </div>
-    </article>
-
-    <!-- ② 5주 과정 -->
-    <article class="course">
-      <div class="course-head">
-        <p class="course-format"><b>5주</b><span>주 1회 2시간 · 줌</span></p>
-        <div class="course-main">
-          <h3>생성형 AI 중급과정</h3>
-          <p>매주 2시간씩, 회차마다 봇을 하나씩 만들어 붙입니다. 마지막 주에는 내가 쓴 구성안으로 숏폼 영상을 완성합니다. 회차마다 복습 페이지를 드려 빠진 분도 따라옵니다.</p>
-          <p class="course-fit">근무 시간을 길게 비우기 어려운 조직에 맞습니다.</p>
-        </div>
-        <div class="course-side">
-          <dl>
-            <dt>운영 사례</dt><dd>법무부 3개 차수 (2026년 9~12월, 저녁 7~9시 줌)</dd>
-          </dl>
-          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&amp;entry.1941978790=5%EC%A3%BC%20%EA%B3%BC%EC%A0%95%20%C2%B7%20%EC%83%9D%EC%84%B1%ED%98%95%20AI%20%EC%A4%91%EA%B8%89%EA%B3%BC%EC%A0%95" target="_blank" rel="noopener">이 과정으로 문의</a>
-        </div>
-      </div>
-      <div class="ctable">
-        <p class="ctable-head"><span>순서</span><span>다루는 내용</span><span>만드는 것</span></p>
-        <ol>
-          <li><b>1회차</b><div><strong>채팅형 AI · 프롬프트 · 첫 봇</strong><span>AI 4대 분류와 채팅형 AI 5종 비교, 생성의 7단계, 프롬프트 7요소(PE7), 첫 봇 만들기</span></div><em>첫 번째 봇</em></li>
-          <li><b>2회차</b><div><strong>기획안과 구성안</strong><span>기획안 8항목, 단편 기획과 장편 기획, 25초 5장면 구성안, 기획구성안 봇 만들기</span></div><em>기획안 · 구성안</em></li>
-          <li><b>3회차</b><div><strong>포스터봇 · 카드뉴스봇</strong><span>같은 포스터를 4가지 방법으로, 형용사를 숫자로 풀어 쓰기, 샘플 모으기와 이름 규칙, 스타일 골라 만들기</span></div><em>포스터 · 카드뉴스</em></li>
-          <li><b>4회차</b><div><strong>목소리 · 음악 · 종합 콘텐츠 봇</strong><span>오디오 체험, 종합 콘텐츠 봇 연결, 숏폼봇으로 나레이션과 배경음악까지, 리서치봇 같이 짓기</span></div><em>나레이션 · 배경음악 · 리서치봇</em></li>
-          <li><b>5회차</b><div><strong>5장면 숏폼 영상</strong><span>봇의 지휘 규칙과 기획 지식 채우기, 샘플과 캐릭터 시트 넣기, 한 편은 같이 한 편은 내 구성안으로</span></div><em>숏폼 영상 2편</em></li>
-        </ol>
-        <p class="ctable-note">법무부 진행안 기준입니다.</p>
-      </div>
-    </article>
-
-    <!-- ③ 3주 과정 -->
-    <article class="course">
-      <div class="course-head">
-        <p class="course-format"><b>3주</b><span>21시간 · 7시간씩 3회</span></p>
-        <div class="course-main">
-          <h3>AI 콘텐츠 업무 체계 만들기</h3>
-          <p>배우고, 가상 브랜드로 훈련하고, 내 브랜드에 옮깁니다. 3주 뒤에는 주제와 방향만 정하면 우리 회사 콘텐츠가 나오는 종합봇을 폴더째 가져갑니다.</p>
-          <p class="course-fit">자기 브랜드의 콘텐츠를 직접 만드는 실무자에게 맞습니다.</p>
-        </div>
-        <div class="course-side">
-          <dl>
-            <dt>운영 사례</dt><dd>SBA 3주 과정 (2026년 11월)</dd>
-          </dl>
-          <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&amp;entry.1941978790=3%EC%A3%BC%20%EA%B3%BC%EC%A0%95%20%C2%B7%20AI%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%97%85%EB%AC%B4%20%EC%B2%B4%EA%B3%84%20%EB%A7%8C%EB%93%A4%EA%B8%B0" target="_blank" rel="noopener">이 과정으로 문의</a>
-        </div>
-      </div>
-      <div class="ctable">
-        <p class="ctable-head"><span>순서</span><span>다루는 내용</span><span>만드는 것</span></p>
-        <ol>
-          <li><b>1주차 · 도입</b><div><strong>생성형 AI의 도입</strong><span>생성형 AI 4종류와 생성의 7단계, 프롬프트 7요소(PE7), AI의 매뉴얼인 지침 문서(MD), 봇 만들기, 폴더·앱·웹을 묶는 작업 환경 세팅, HTML로 만드는 발표 자료</span></div><em>첫 봇 · 작업 환경</em></li>
-          <li><b>2주차 · 훈련</b><div><strong>AI 콘텐츠 업무 체계 확립</strong><span>가상 브랜드 ‘카페 온도’ 직원의 하루. 재료와 샘플 관리법, 봇 해부, 포스터봇·캐릭터봇·카드뉴스봇·숏폼봇 써 보기, 보고서봇 직접 짓기, 봇 고도화</span></div><em>포스터 · 캐릭터 · 카드뉴스 · 숏폼 · 보고서봇</em></li>
-          <li><b>3주차 · 실무</b><div><strong>AI 체계 실무 도입</strong><span>내 브랜드 종합봇 짓기. 팀장 역할의 종합봇 아래 기획구성안·포스터·리서치·보고서·카드뉴스·숏폼 봇을 하나씩 올립니다. 한 번은 따라서, 한 번은 지우고 혼자서</span></div><em>종합봇 1개 + 하위 봇 6개</em></li>
-        </ol>
-        <p class="ctable-note">SBA 진행안 기준입니다.</p>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="course-custom">목록에 없는 주제와 시간도 됩니다. 기관의 로고, 캐릭터, 실제 업무 주제로 실습을 다시 짭니다. <a href="#contact">문의할 때 알려주세요</a></p>
-</section>
-
-<!-- ============ 4-2. 수업 방식 ============ -->
-<section class="sec wrap" id="method">
-  <div class="sec-head">
-    <h2 class="h-lg rv"><span class="ln"><span>수업은 이렇게 다릅니다</span></span></h2>
-  </div>
-  <div class="rows">
-    <article class="row">
-      <h3>말로 시키기에서 끝내지 않습니다</h3>
-      <p>누가 시켜도 같은 품질이 나오도록, 지침과 샘플을 넣어 AI에게 일하는 방식을 가르치는 단계까지 갑니다.</p>
-      <ul><li>생성의 7단계</li><li>프롬프트 7요소(PE7)</li><li>지침과 지식을 넣은 봇</li></ul>
-    </article>
-    <article class="row">
-      <h3>기관 전용 수업 페이지를 만듭니다</h3>
-      <p>로그인 안내, 복사해서 쓰는 프롬프트, 회차별 복습과 복습 게임까지 한 페이지에 모아 드립니다. 수업이 끝나도 계속 열어 볼 수 있습니다.</p>
-      <ul>
-        <li><a href="molit-prep.html">국토부 수업 페이지 보기</a></li>
-        <li><a href="moj-review-4.html">법무부 복습 페이지 보기</a></li>
-        <li><a href="sba-game.html">SBA 복습 게임 보기</a></li>
-      </ul>
-    </article>
-    <article class="row">
-      <h3>수강생 수준을 먼저 확인합니다</h3>
-      <p>사전 설문으로 디지털·AI 활용 수준과 관심사를 파악하고, 로그인과 복사·붙여넣기부터 맞춘 뒤 시작합니다.</p>
-      <ul><li><a href="prep.html">사전 설문과 준비자료 보기</a></li><li><a href="#dynamic-book">왕초보용 동적교재 보기</a></li></ul>
-    </article>
-    <article class="row">
-      <h3>실제 업무 도구로 실습합니다</h3>
-      <p>기관에서 쓸 수 있는 도구에 맞춰 구성합니다. 글과 기획부터 이미지, 음악, 음성, 영상 편집까지 이어서 다룹니다.</p>
-      <ul><li>ChatGPT · Claude · Gemini</li><li>수노 · 일레븐랩스</li><li>캡컷</li></ul>
-    </article>
-  </div>
-
-  <h3 class="sub-h" style="margin-top:clamp(56px,7vw,96px)">출강한 곳</h3>
-  <ul class="orgs">
-    <li>법무부</li><li>국토교통부</li><li>문화체육관광부</li><li>국방부</li><li>중소벤처기업부</li><li>환경부</li>
-    <li>국민연금공단</li><li>부산시청</li><li>대구교통관리공단</li><li>SBA</li><li>한국능률협회</li><li>농협</li>
-    <li>LG유플러스</li><li>현대</li><li>삼성</li><li>굽네치킨</li><li>KLPGA</li><li>한양대학교</li>
-  </ul>
-</section>
-
-<!-- ============ 5. 현장 사진 ============ -->
-<section class="sec wrap" id="photos">
-  <div class="split sec-head">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>강의 현장에서</span></span>
-      <span class="ln"><span>담은 사진</span></span>
-    </h2>
-    <p class="lead">중앙부처, 공공기관, 기업, 대학에서 만난 현장입니다.</p>
-  </div>
-  <div class="shots">
-    <figure class="shot wide"><div class="shot-frame"><img src="images/site-photo-10.jpg" alt="LG유플러스 강의 현장" loading="lazy"></div><figcaption>LG유플러스</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-11.jpg" alt="국방부 강의 현장" loading="lazy"></div><figcaption>국방부</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-1.jpg" alt="굽네치킨 강의 현장" loading="lazy"></div><figcaption>굽네치킨</figcaption></figure>
-    <figure class="shot wide"><div class="shot-frame"><img src="images/site-photo-6.jpg" alt="제주 국토인재개발원 강의 현장" loading="lazy"></div><figcaption>제주 국토인재개발원</figcaption></figure>
-    <figure class="shot wide"><div class="shot-frame"><img src="images/site-photo-12.jpg" alt="농협 양재 연수원 강의 현장" loading="lazy"></div><figcaption>농협 양재 연수원</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-13.jpg" alt="서울 스마트패션 센터 강의 현장" loading="lazy"></div><figcaption>서울 스마트패션 센터</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-8.jpg" alt="한양대학교 강의 현장" loading="lazy"></div><figcaption>한양대학교</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-2.jpg" alt="농협 경주연수원 강의 현장" loading="lazy"></div><figcaption>농협 경주연수원</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-3.jpg" alt="문화체육관광부 강의 현장" loading="lazy"></div><figcaption>문화체육관광부</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-4.jpg" alt="국민연금공단 강의 현장" loading="lazy"></div><figcaption>국민연금공단</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-5.jpg" alt="부산시청 강의 현장" loading="lazy"></div><figcaption>부산시청</figcaption></figure>
-    <figure class="shot"><div class="shot-frame"><img src="images/site-photo-9.jpg" alt="KLPGA 강의 현장" loading="lazy" style="object-position:50% 30%"></div><figcaption>KLPGA</figcaption></figure>
-  </div>
-</section>
-
-<!-- ============ 6. 작업물 예시 · 영상 ============ -->
-<section class="sec sec-alt wrap" id="portfolio-videos">
-  <div class="split sec-head">
-    <h2 class="h-lg rv"><span class="ln"><span>작업물 예시</span></span></h2>
-    <p class="lead">AI 활용 콘텐츠 제작 작업물 예시입니다.</p>
-  </div>
-  <!-- 영상 카드는 이 구조를 복사해서 계속 추가할 수 있습니다. -->
-  <div class="works">
-    <div class="work-frame"><iframe src="https://www.youtube.com/embed/IbgiyXLyi_k" title="작업물 예시 영상 1" loading="lazy" allowfullscreen></iframe></div>
-    <div class="work-frame"><iframe src="https://www.youtube.com/embed/GLbsJzbHcmQ" title="작업물 예시 영상 2" loading="lazy" allowfullscreen></iframe></div>
-    <div class="work-frame"><iframe src="https://www.youtube.com/embed/QKINfM7OZwI" title="작업물 예시 영상 3" loading="lazy" allowfullscreen></iframe></div>
-  </div>
-
-  <div class="reels" id="video">
-    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWTq_UCkQnS/" data-instgrm-version="14"></blockquote>
-    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWRGPKQDMLg/" data-instgrm-version="14"></blockquote>
-    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWV8wKsjt_Q/" data-instgrm-version="14"></blockquote>
-  </div>
-</section>
-
-<!-- ============ 7. 강의후기 ============ -->
-<section class="sec wrap" id="reviews">
-  <div class="split sec-head">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>함께한 기관의</span></span>
-      <span class="ln"><span>강의후기</span></span>
-    </h2>
-    <p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeYWMdKsE6Rc26tg6n_3JM2yhLoZNyurK6I6zffMw16maJtRg/viewform" target="_blank" rel="noopener">후기 남기기</a></p>
-  </div>
-  <div class="quotes">
-    <figure class="quote">
-      <blockquote>“하나하나 짚어가며 열강해주신 선생님께 감사드립니다”</blockquote>
-      <figcaption><cite><b>법무부</b>서울남부교도소 유OO 님</cite></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>“선생님 덕분에 업무능력이 많이 향상될 수 있었습니다”</blockquote>
-      <figcaption><cite><b>법무부</b>홍성교도소 유OO 님</cite></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>“정말 재미있고 유익한 시간이었습니다. 기회가 되면 또 수업 듣고 싶어요~! 감사합니다~!!”</blockquote>
-      <figcaption><cite><b>법무부</b>부산청소년비행예방센터 서OO 님</cite></figcaption>
-    </figure>
-    <figure class="quote is-long">
-      <blockquote>“교육 이후 배운 내용을 실무에 적용하고 다양하게 응용해 보고 있는데, 활용하면 할수록 정말 좋은 교육을 받았다는 생각이 들어 감사 인사를 전하고 싶었습니다. 단순히 AI 활용법을 배우는 것을 넘어 업무를 바라보는 관점도 달라지고, 새로운 가능성을 발견할 수 있었던 뜻깊은 시간이었습니다. 좋은 내용과 노하우를 아낌없이 나눠주신 덕분에 많이 배우고 성장할 수 있었습니다. 좋은 강의 진심으로 감사드립니다.”</blockquote>
-      <figcaption><cite><b>SBA</b>교육생 정OO 님</cite></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>“압도적인 강의력! 단번에 이해되는 실전 AI 지식이었습니다!”</blockquote>
-      <figcaption><cite><b>국토부</b>김OO 과장</cite></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>“8시간이 꽉 찬 구성이었습니다. 이론부터 실전까지 정말 꽉 찼어요”</blockquote>
-      <figcaption><cite><b>문체부</b>강OO 주무관</cite></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>“강의에서 돌아오자 마자 전파교육했습니다. 앞으로 일이 쉬워질 것 같아요”</blockquote>
-      <figcaption><cite><b>대구교통관리공단</b>손OO 대리</cite></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ 8. 저서 ============ -->
-<section class="sec sec-alt wrap" id="book">
   <div class="book">
-    <a class="book-cover" href="https://www.yes24.com/product/goods/184570770" target="_blank" rel="noopener" aria-label="인스타그램 릴스 &amp; 알고리즘 공략법 구매 페이지 열기">
-      <img src="images/book-cover-1.jpg" alt="인스타그램 릴스 &amp; 알고리즘 공략법 표지" loading="lazy">
-    </a>
-    <div>
-      <p class="sub-h" style="border:0;margin:0;padding:0">저서 · 2026년 출판</p>
-      <h3 class="rv"><span class="ln"><span>인스타그램 릴스 &amp;</span></span><span class="ln"><span>알고리즘 공략법</span></span></h3>
-      <p class="lead">기획부터 운영, 페널티 전략까지. 100만 조회수를 만드는 인스타그램 릴스 실전 가이드입니다.</p>
-      <ul class="book-points">
-        <li><span>예스24 베스트셀러</span><span>경제/경영</span></li>
-        <li><span>인스타그램 알고리즘 노하우 총정리</span><span></span></li>
-        <li><span>최대 800만 조회수 릴스 보유</span><span>100만 회 이상 릴스 30회가량</span></li>
-        <li><span>지은이 서진원</span><span>이은북</span></li>
-      </ul>
-      <a class="btn btn-solid" href="https://www.yes24.com/product/goods/184570770" target="_blank" rel="noopener">책 구매링크 보기</a>
+    <img src="images/book-cover-1.jpg" alt="인스타그램 릴스 & 알고리즘 공략법 표지">
+    <div><div class="mono">저서 · 2026년 출판</div><h3>인스타그램 릴스 &amp;<br>알고리즘 공략법</h3>
+    <p>기획부터 운영, 페널티 전략까지. 100만 조회수를 만드는 인스타그램 릴스 실전 가이드입니다. 지은이 서진원, 이은북.</p>
+    <ul><li>예스24 베스트셀러 경제/경영</li><li>인스타그램 알고리즘 노하우 총정리</li><li>최대 800만 조회수 릴스 · 100만 회 이상 릴스 30회가량</li></ul><p style="margin-top:18px"><a class="btn" href="https://www.yes24.com/product/goods/184570770" target="_blank" rel="noopener">예스24에서 보기 →</a></p></div>
+  </div>
+ </section>
+</div>
+
+<div class="closing" id="contact">
+ <div class="panel">
+  <img class="bg" src="images/site-photo-8.jpg" alt="한양대학교 강의 현장">
+  <div class="hero-copy">
+    <span class="chip">강의 문의</span>
+    <h1 style="font-size:clamp(40px,6.4vw,80px)">여러분의 이야기를<br>들려주세요</h1>
+    <p class="hero-sub">조직의 업무와 수강생 수준을 알려주시면 그에 맞춰 과정을 준비합니다. 문의서를 남기시면 바로 알림을 받고 연락드립니다.</p>
+    <div class="hero-cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform" target="_blank" rel="noopener">강의 문의하기 →</a><a class="btn ghost" href="tel:01084494888">010-8449-4888</a></div>
+    <div class="hero-cap mono">한양대학교 강의 현장</div>
+  </div>
+ </div>
+</div>
+
+<div class="wrap">
+  <div class="process">
+    <div><span class="mono" style="color:var(--fog)">Step 01</span><b>문의</b><p>문의서 · 카카오톡 · 이메일</p></div>
+    <div><span class="mono" style="color:var(--fog)">Step 02</span><b>사전 설문</b><p>수강생 수준과 관심사 확인</p></div>
+    <div><span class="mono" style="color:var(--fog)">Step 03</span><b>수업 페이지 제작</b><p>기관 전용 준비사항 · 프롬프트</p></div>
+    <div><span class="mono" style="color:var(--fog)">Step 04</span><b>강의</b><p>미션 단위 실습</p></div>
+    <div><span class="mono" style="color:var(--fog)">Step 05</span><b>복습</b><p>복습 페이지와 복습 게임</p></div>
+  </div>
+  <footer>
+    <div class="logo">멘피디 <small style="font-family:var(--mono);font-size:10px;letter-spacing:.18em">MENPD AI</small></div>
+    서진원(멘피디) · 와이컨텐츠<br>
+    <a href="https://menpd.com/">menpd.com</a> · <a href="tel:010-8449-4888">010-8449-4888</a> · <a href="mailto:ceo.ycontents@gmail.com">ceo.ycontents@gmail.com</a> · <a href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">카카오톡 채널</a>
+    <div style="margin-top:28px;line-height:2.2">
+      <span class="mono" style="color:var(--fog)">수강생 바로가기</span><br>
+      <a href="moj-prep.html">법무부</a> · <a href="molit-prep.html">국토교통부</a> · <a href="sba-prep.html">SBA</a> · <a href="kma-prep.html">한국능률협회</a> · <a href="prep.html">수업 준비</a> · <a href="resources.html">자료실</a> · <a href="board.html">게시판</a>
     </div>
-  </div>
-</section>
-
-<!-- ============ 9. 동적교재 ============ -->
-<section class="sec wrap" id="dynamic-book">
-  <div class="split sec-head">
-    <h2 class="h-lg rv"><span class="ln"><span>동적교재</span></span></h2>
-    <p class="lead">인터랙티브 동적교재를 새 탭에서 확인할 수 있습니다.</p>
-  </div>
-  <div class="links">
-    <a href="claude-desktop-folder-guide.html" target="_blank" rel="noopener">클로드 데스크톱 앱 설치 및 폴더 연결 <small>왕초보</small></a>
-    <a href="claude-in-chrome-guide.html" target="_blank" rel="noopener">클로드 인 크롬 설치하기 <small>왕초보</small></a>
-    <a href="chatgpt-chrome-guide.html" target="_blank" rel="noopener">ChatGPT 크롬 확장 설치하기 <small>설치 안내</small></a>
-    <a href="character-style-atlas.html" target="_blank" rel="noopener">캐릭터 스타일 아틀라스 <small>이미지</small></a>
-    <a href="vibe-coding.html" target="_blank" rel="noopener">바이브 코딩 첫걸음 <small>입문</small></a>
-    <a href="ax-security.html" target="_blank" rel="noopener">AX 입문과 보안 <small>입문</small></a>
-    <a href="https://jinwonseo-cmd.github.io/instagram_algo_1hr_lecture/" target="_blank" rel="noopener">인스타 알고리즘 교재 <small>SNS</small></a>
-    <a href="https://jinwonseo-cmd.github.io/claude_skill_workbook_lecture/" target="_blank" rel="noopener">클로드 스킬 워크북 <small>실습</small></a>
-    <a href="https://jinwonseo-cmd.github.io/ai_glossary_100_lecture/" target="_blank" rel="noopener">AI 용어 60 <small>용어</small></a>
-    <a href="capcut-beginner-workbook.html" target="_blank" rel="noopener">캡컷 왕초보 실습 워크북 <small>왕초보</small></a>
-  </div>
-
-  <h3 class="sub-h" style="margin-top:clamp(56px,7vw,96px)">함께 보기</h3>
-  <div class="links" style="border-top:0">
-    <a href="https://sadarischool.com/" target="_blank" rel="noopener">사다리스쿨 · 문단열 대표의 AI 파해치기 <small>온라인 코스</small></a>
-    <a href="korea-guide-ja/" target="_blank" rel="noopener" lang="ja">韓国グルメと文化体験ガイド <small lang="ko">일본어판</small></a>
-  </div>
-</section>
-
-<!-- ============ 11. 진행 방식 · 문의 ============ -->
-<section class="sec sec-alt wrap" id="refer">
-  <div class="split sec-head">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>이 수업을</span></span>
-      <span class="ln"><span>우리 회사에도</span></span>
-    </h2>
-    <p class="lead">수업을 들으셨나요? 교육 담당자에게 아래 글을 보내 주세요. <strong>복사해서 메신저나 메일에 붙이면 됩니다.</strong> 담당자가 커리큘럼을 보고 바로 문의할 수 있습니다.</p>
-  </div>
-  <div class="inq">
-    <div class="inq-form">
-      <label for="referText">추천 글 <small>내용을 고쳐서 보내셔도 됩니다</small></label>
-      <textarea id="referText" rows="8" spellcheck="false">안녕하세요. 제가 들은 생성형 AI 실무 교육을 우리 부서 교육으로 추천드립니다.
-
-· 강사: 서진원(멘피디), 와이컨텐츠 대표
-· 내용: 수업 시간 안에 보고서, 포스터, 숏폼을 직접 만들고 업무용 AI 봇까지 가져가는 실습형 과정
-· 형식: 특강(1~2시간) / 하루(4~7시간) / 5주(주 1회 2시간, 줌) / 3주(21시간)
-· 커리큘럼: https://menpd.com/#lecture
-· 강의 문의: https://menpd.com/#contact</textarea>
+    <div style="margin-top:18px;line-height:2.2">
+      <span class="mono" style="color:var(--fog)">동적교재</span><br>
+      <a href="claude-desktop-folder-guide.html">Claude 데스크톱</a> · <a href="claude-in-chrome-guide.html">Claude in Chrome</a> · <a href="chatgpt-chrome-guide.html">ChatGPT 크롬</a> · <a href="character-style-atlas.html">캐릭터 스타일</a> · <a href="vibe-coding.html">바이브 코딩</a> · <a href="ax-security.html">AX 보안</a> · <a href="https://jinwonseo-cmd.github.io/instagram_algo_1hr_lecture/" target="_blank" rel="noopener">인스타 알고리즘</a> · <a href="https://jinwonseo-cmd.github.io/claude_skill_workbook_lecture/" target="_blank" rel="noopener">Claude 스킬</a> · <a href="https://jinwonseo-cmd.github.io/ai_glossary_100_lecture/" target="_blank" rel="noopener">AI 용어 100</a> · <a href="capcut-beginner-workbook.html">캡컷 워크북</a>
     </div>
-    <div class="inq-act">
-      <button class="btn btn-solid" type="button" data-copy="referText" data-copy-msg="referMsg">추천 글 복사</button>
-      <a class="btn" href="#lecture">커리큘럼 다시 보기</a>
-      <p class="inq-msg" id="referMsg" role="status" aria-live="polite"></p>
+    <div style="margin-top:18px;line-height:2.2">
+      <span class="mono" style="color:var(--fog)">작업물 · 그 밖의 페이지</span><br>
+      <a href="https://www.youtube.com/watch?v=IbgiyXLyi_k" target="_blank" rel="noopener">작업물 영상 1</a> · <a href="https://www.youtube.com/watch?v=GLbsJzbHcmQ" target="_blank" rel="noopener">작업물 영상 2</a> · <a href="https://www.youtube.com/watch?v=QKINfM7OZwI" target="_blank" rel="noopener">작업물 영상 3</a> · <a href="https://sadarischool.com/" target="_blank" rel="noopener">사다리스쿨</a> · <a href="korea-guide-ja/">한국 가이드(일본어)</a>
     </div>
-  </div>
-</section>
 
-<section class="sec wrap sec-line" id="contact">
-  <div class="split">
-    <h2 class="h-xl rv">
-      <span class="ln"><span>여러분의 이야기를</span></span>
-      <span class="ln"><span>들려주세요</span></span>
-    </h2>
-    <div>
-      <p class="lead">조직의 업무와 수강생 수준을 알려주시면 그에 맞춰 과정을 준비합니다. 문의서를 남기시면 바로 알림을 받고 연락드립니다.</p>
-      <p style="margin-top:26px"><a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform" target="_blank" rel="noopener">강의 문의서 작성하기</a></p>
-    </div>
-  </div>
+  </footer>
+</div>
 
-  <ol class="steps" style="margin-top:clamp(56px,7vw,104px)">
-    <li><b>문의</b><span>문의서·카카오톡·이메일</span></li>
-    <li><b>사전 설문</b><span>수강생 수준과 관심사 확인</span></li>
-    <li><b>수업 페이지 제작</b><span>기관 전용 준비사항·프롬프트</span></li>
-    <li><b>강의</b><span>미션 단위 실습</span></li>
-    <li><b>복습</b><span>복습 페이지와 복습 게임</span></li>
-  </ol>
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기"><button id="lbClose" aria-label="닫기">✕</button><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></div>
 
-  <div class="contact-list">
-    <a class="contact-row" href="https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform" target="_blank" rel="noopener">
-      <span class="k">문의서</span><span class="v">강의 문의서 작성하기</span><span class="go">새 탭에서 열기</span>
-    </a>
-    <a class="contact-row" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">
-      <span class="k">카카오톡 채널</span><span class="v">멘피디 AI 채널로 문의하기</span><span class="go">새 탭에서 열기</span>
-    </a>
-    <a class="contact-row" href="mailto:ceo.ycontents@gmail.com" data-reveal="ceo.ycontents@gmail.com" data-go="메일 쓰기">
-      <span class="k">이메일</span><span class="v">눌러서 확인</span><span class="go"></span>
-    </a>
-    <a class="contact-row" href="tel:010-8449-4888" data-reveal="010-8449-4888" data-go="전화 걸기">
-      <span class="k">전화</span><span class="v">눌러서 확인</span><span class="go"></span>
-    </a>
-  </div>
-</section>
+<script>
+var steps=[
+["말로","그냥 말로 시킵니다"],["샘플","샘플을 주고 시킵니다"],["프롬프팅","제대로 쓰거나 AI에게 대신 쓰게 합니다"],
+["지침 문서","지침과 지식을 문서(MD)로 주고 시킵니다"],["봇","봇에 고정해 반복해서 씁니다"],
+["자동화 연결","다른 프로그램과 이어 붙입니다"],["바이브 코딩","프로그램과 서비스를 만듭니다"]];
+document.getElementById('stepGrid').innerHTML=steps.map(function(s,i){
+ return '<div class="step'+(i>=5?' demo':'')+'"><span class="mono">Step 0'+(i+1)+(i>=5?' · 시연':' · 실습')+'</span><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'+(i===4?'<div class="signal"></div>':'')+'</div>';
+}).join('')+'<div class="step" style="background:var(--silver);border-color:var(--silver)"><span class="mono" style="color:#555">Result</span><h3 style="color:#000">조직의 AI 봇</h3><p style="color:#333">수업이 끝나도 남는, 우리 조직 전용 봇.</p></div>';
 
-</main>
+var courses=[
+{form:"https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&entry.1941978790=%ED%8A%B9%EA%B0%95%20%C2%B7%20%EC%83%9D%EC%84%B1%ED%98%95%20AI%EB%A1%9C%EC%9D%98%20%EC%B4%88%EB%8C%80",label:"특강 · 1~2시간",big:"특강",sub:"1~2시간",title:"생성형 AI로의 초대",
+ desc:"짧은 시간에 생성형 AI의 전체 지도를 보여 드립니다. 같은 과제를 말로만 시켰을 때와 단계를 올렸을 때 결과가 어떻게 달라지는지 눈앞에서 비교하고, 2시간이면 첫 봇까지 만들어 봅니다.",
+ fit:"전 직원 대상 교육, 워크숍과 세미나의 한 순서에 맞습니다.",
+ meta:[["구성 기준","법무부 중급과정 1회차 (2시간)"],["다른 특강 주제","인스타그램 알고리즘 (1시간)"]],
+ rows:[["지도","생성형 AI 한눈에 보기","콘텐츠와 생성형 AI의 4대 분류, 채팅형 AI 5종 비교","전체 그림"],
+ ["핵심","생성의 7단계","말로 시키기부터 봇까지. 단계가 올라갈수록 결과가 어떻게 달라지는지 비교","단계별 결과 비교"],
+ ["실습","프롬프트 7요소와 첫 봇","프롬프트 7요소(PE7)로 제대로 시키기, 지침과 지식을 넣은 첫 봇 만들기","첫 번째 봇"]],
+ note:"2시간 기준입니다. 1시간 특강은 실습을 줄이고 시연 중심으로 진행합니다."},
+{form:"https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&entry.1941978790=%ED%95%98%EB%A3%A8%20%EA%B3%BC%EC%A0%95%20%C2%B7%20%EC%97%85%EB%AC%B4%EC%97%90%20%EB%B0%94%EB%A1%9C%20%EC%93%B0%EB%8A%94%20%EC%83%9D%EC%84%B1%ED%98%95%20AI",label:"하루 · 4~7시간",big:"하루",sub:"4~7시간",title:"업무에 바로 쓰는 생성형 AI",
+ desc:"글, 그림, 노래, 영상을 미션 하나씩 직접 만듭니다. 같은 과제를 ‘말로만 시켰을 때’와 ‘지침과 샘플을 넣었을 때’로 비교해, 결과가 달라지는 이유를 손으로 익힙니다.",
+ fit:"AI를 업무에 처음 들이는 부서와 기관에 맞습니다.",
+ meta:[["운영 사례","국토교통부 4시간 과정"],["하루 과정의 다른 주제","AI 숏폼 콘텐츠 기획부터 제작까지, 인스타그램 성장 전략 (한국능률협회 공개교육 운영)"]],
+ rows:[["이해","지도 먼저 보기","콘텐츠 4대 분류, 생성형 AI 4대 분류, 생성의 7단계, 채팅형 AI 5종 비교","전체 그림"],
+ ["준비","로그인과 기본 조작","앱 5개 로그인, 복사·붙여넣기 연습, 파일 첨부. 처음 쓰는 분도 여기서 맞춥니다","실습 준비"],
+ ["미션 1 · 글","보고서","말로 시키기, 같은 채팅에 지침 문서를 넣고 다시 시키기, 두 결과 비교","보고서 (PDF · HTML)"],
+ ["미션 2 · 그림","포스터","말로 시키기, 샘플 한 장을 넣고 다시 시키기, 기관 로고 넣기","포스터"],
+ ["미션 3 · 노래","캠페인송","키워드 5개로 뽑기, 우리 상황에 맞는 프롬프트를 받아 다시 뽑기","캠페인송 1곡"],
+ ["미션 4 · 영상","홍보 영상","캐릭터 시트 받기, 3장면 구성, 캐릭터가 말하는 영상 만들기","홍보 영상"]],
+ note:"국토교통부 4시간 진행안 기준입니다. 7시간으로 늘리면 프롬프트 7요소(PE7)와 첫 봇 만들기까지 다룹니다."},
+{form:"https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&entry.1941978790=5%EC%A3%BC%20%EA%B3%BC%EC%A0%95%20%C2%B7%20%EC%83%9D%EC%84%B1%ED%98%95%20AI%20%EC%A4%91%EA%B8%89%EA%B3%BC%EC%A0%95",label:"5주 · 주 1회 2시간",big:"5주",sub:"주 1회 2시간 · 줌",title:"생성형 AI 중급과정",
+ desc:"매주 2시간씩, 회차마다 봇을 하나씩 만들어 붙입니다. 마지막 주에는 내가 쓴 구성안으로 숏폼 영상을 완성합니다. 회차마다 복습 페이지를 드려 빠진 분도 따라옵니다.",
+ fit:"근무 시간을 길게 비우기 어려운 조직에 맞습니다.",
+ meta:[["운영 사례","법무부 3개 차수 (2026년 9~12월, 저녁 7~9시 줌)"]],
+ rows:[["1회차","채팅형 AI · 프롬프트 · 첫 봇","AI 4대 분류와 채팅형 AI 5종 비교, 생성의 7단계, 프롬프트 7요소(PE7), 첫 봇 만들기","첫 번째 봇"],
+ ["2회차","기획안과 구성안","기획안 8항목, 단편 기획과 장편 기획, 25초 5장면 구성안, 기획구성안 봇 만들기","기획안 · 구성안"],
+ ["3회차","포스터봇 · 카드뉴스봇","같은 포스터를 4가지 방법으로, 형용사를 숫자로 풀어 쓰기, 샘플 모으기와 이름 규칙, 스타일 골라 만들기","포스터 · 카드뉴스"],
+ ["4회차","목소리 · 음악 · 종합 콘텐츠 봇","오디오 체험, 종합 콘텐츠 봇 연결, 숏폼봇으로 나레이션과 배경음악까지, 리서치봇 같이 짓기","나레이션 · 배경음악 · 리서치봇"],
+ ["5회차","5장면 숏폼 영상","봇의 지휘 규칙과 기획 지식 채우기, 샘플과 캐릭터 시트 넣기, 한 편은 같이 한 편은 내 구성안으로","숏폼 영상 2편"]],
+ note:"법무부 진행안 기준입니다."},
+{form:"https://docs.google.com/forms/d/e/1FAIpQLScJWDtK8L8yYcQoodGDsfQoVuL239bouSVQ4vJNiQ32_lrk2g/viewform?usp=pp_url&entry.1941978790=3%EC%A3%BC%20%EA%B3%BC%EC%A0%95%20%C2%B7%20AI%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EC%97%85%EB%AC%B4%20%EC%B2%B4%EA%B3%84%20%EB%A7%8C%EB%93%A4%EA%B8%B0",label:"3주 · 21시간",big:"3주",sub:"21시간 · 7시간씩 3회",title:"AI 콘텐츠 업무 체계 만들기",
+ desc:"배우고, 가상 브랜드로 훈련하고, 내 브랜드에 옮깁니다. 3주 뒤에는 주제와 방향만 정하면 우리 회사 콘텐츠가 나오는 종합봇을 폴더째 가져갑니다.",
+ fit:"자기 브랜드의 콘텐츠를 직접 만드는 실무자에게 맞습니다.",
+ meta:[["운영 사례","SBA 3주 과정"]],
+ rows:[["1주차 · 도입","생성형 AI의 도입","생성형 AI 4종류와 생성의 7단계, 프롬프트 7요소(PE7), AI의 매뉴얼인 지침 문서(MD), 봇 만들기, 작업 환경 세팅, HTML로 만드는 발표 자료","첫 봇 · 작업 환경"],
+ ["2주차 · 훈련","AI 콘텐츠 업무 체계 확립","가상 브랜드 ‘카페 온도’ 직원의 하루. 재료와 샘플 관리법, 봇 해부, 포스터봇·캐릭터봇·카드뉴스봇·숏폼봇 써 보기, 보고서봇 직접 짓기","포스터 · 캐릭터 · 카드뉴스 · 숏폼 · 보고서봇"],
+ ["3주차 · 실무","AI 체계 실무 도입","내 브랜드 종합봇 짓기. 팀장 역할의 종합봇 아래 기획구성안·포스터·리서치·보고서·카드뉴스·숏폼 봇을 하나씩 올립니다","종합봇 1개 + 하위 봇 6개"]],
+ note:"SBA 진행안 기준입니다."}
+];
+var tabsEl=document.getElementById('tabs'), coursesEl=document.getElementById('courses');
+tabsEl.innerHTML=courses.map(function(c,i){return '<button role="tab" aria-selected="'+(i===0)+'" data-i="'+i+'">'+c.label+'</button>'}).join('');
+coursesEl.innerHTML=courses.map(function(c,i){
+ return '<article class="course'+(i===0?' on':'')+'"><div class="course-head"><div class="big">'+c.big+'<small>'+c.sub+'</small></div>'
+ +'<div><h3>'+c.title+'</h3><p>'+c.desc+'</p><p style="color:var(--cloud)">'+c.fit+'</p></div>'
+ +'<div class="meta">'+c.meta.map(function(m){return '<div><span class="mono">'+m[0]+'</span><b>'+m[1]+'</b></div>'}).join('')
+ +'<div><a class="btn" href="'+c.form+'" target="_blank" rel="noopener" style="margin-top:8px">이 과정으로 문의 →</a></div></div></div>'
+ +'<div class="rows">'+c.rows.map(function(r){return '<div class="r"><span class="mono">'+r[0]+'</span><div><h4>'+r[1]+'</h4><p>'+r[2]+'</p></div><div class="make">'+r[3]+'</div></div>'}).join('')+'</div>'
+ +'<p class="foot-note">'+c.note+'</p></article>';
+}).join('');
+tabsEl.addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b)return;
+ tabsEl.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected','false')});
+ b.setAttribute('aria-selected','true');
+ coursesEl.querySelectorAll('.course').forEach(function(x,i){x.classList.toggle('on',i==b.dataset.i)});
+});
 
-<footer class="foot">
-  <p><b>멘피디 서진원</b>와이컨텐츠 대표</p>
-  <p>© 2026 와이컨텐츠 · 서진원. All rights reserved.</p>
-</footer>
-
-<a class="kakao-fab" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener" aria-label="카카오톡 문의">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7-.2.8-.7 2.7-.8 3.1 0 0-.1.3.1.4.2.1.4 0 .4 0 .5-.1 2.9-1.9 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>
-  <span>카카오톡 문의</span>
-</a>
-
-<script async src="//www.instagram.com/embed.js"></script>
-<script src="js/studio-dark.js?v=20261203a"></script>
+var photos=[[10,"LG유플러스"],[11,"국방부"],[1,"굽네치킨"],[6,"제주 국토인재개발원"],[12,"농협 양재 연수원"],[13,"서울 스마트패션 센터"],[8,"한양대학교"],[2,"농협 경주연수원"],[3,"문화체육관광부"],[4,"국민연금공단"],[5,"부산시청"],[9,"KLPGA"]];
+var gal=document.getElementById('gallery');
+gal.innerHTML=photos.map(function(p){return '<figure data-src="images/site-photo-'+p[0]+'.jpg" data-cap="'+p[1]+' 강의 현장"><img loading="lazy" src="images/site-photo-'+p[0]+'.jpg" alt="'+p[1]+' 강의 현장"><figcaption>'+p[1]+'</figcaption></figure>'}).join('');
+var lb=document.getElementById('lb');
+gal.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;
+ document.getElementById('lbImg').src=f.dataset.src;
+ document.getElementById('lbImg').alt=f.dataset.cap;
+ document.getElementById('lbCap').textContent=f.dataset.cap;
+ lb.classList.add('on');});
+function closeLb(){lb.classList.remove('on')}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+</script>
 </body>
 </html>
