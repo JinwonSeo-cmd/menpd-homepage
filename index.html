@@ -78,6 +78,19 @@ h2,.glass h3,.photocard .cap h3,.uicard h3,.course-head h3,.book h3{word-break:k
 .outputs i{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px}
 .hero-cap{position:relative;z-index:3;text-align:center;color:rgba(255,255,255,.8);padding:26px 20px 34px}
 
+
+/* prep — 수강생 준비사항 */
+.prep{padding:84px 0 10px}
+.prep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+.prep-card{background:#0d0d0e;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;min-height:180px;transition:.2s}
+.prep-card:hover{border-color:rgba(132,125,255,.65);background:#101012}
+.prep-card .mono{color:var(--fog)}
+.prep-card b{font-family:var(--serif);font-weight:300;font-size:27px;line-height:1.25;color:var(--cloud);margin:12px 0 6px;word-break:keep-all}
+.prep-card span{font-size:14px;color:var(--ash)}
+.prep-card .go{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+@media(max-width:900px){.prep-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.prep-grid{grid-template-columns:1fr}}
+
 /* trust */
 .trust{padding:84px 0 10px;text-align:center}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:54px;text-align:left}
@@ -204,11 +217,11 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
 
 <div class="hero">
  <div class="panel">
-  <img class="bg" src="images/site-photo-12.jpg" alt="농협 양재 연수원 강의 현장">
+  <img class="bg" src="images/site-photo-12-blur.jpg" alt="농협 양재 연수원 강의 현장">
   <header>
     <a class="logo" href="#">멘피디<small>MENPD AI</small></a>
     <nav>
-      <a href="#curriculum">커리큘럼</a><a href="#field">현장</a><a href="#reviews">후기</a><a href="#contact">문의</a>
+      <a href="#prep">준비사항</a><a href="#curriculum">커리큘럼</a><a href="#field">현장</a><a href="#reviews">후기</a><a href="#contact">문의</a>
     </nav>
     <div class="hright"><a class="login" href="http://pf.kakao.com/_xniQiX/chat" target="_blank" rel="noopener">카카오톡 문의</a><a class="btn" href="#contact">강의 문의하기 →</a></div>
   </header>
@@ -234,6 +247,13 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
 </div>
 
 <div class="wrap">
+ <section class="prep" id="prep">
+  <div class="kicker mono">수강생 준비사항</div>
+  <h2>수업 전에<br>여기서 준비하세요</h2>
+  <p class="lead">기관별 준비사항 페이지에 로그인 안내와 실습 내용이 담겨 있습니다. 수업 당일에도 이 페이지에서 바로 따라가면 됩니다.</p>
+  <div class="prep-grid"><a class="prep-card" href="kma-prep.html"><div class="mono">한국능률협회</div><b>KMA 준비사항</b><span>수업 준비와 실습 자료</span><div class="go">바로가기 →</div></a><a class="prep-card" href="moj-prep.html"><div class="mono">법무부</div><b>법무부 준비사항</b><span>수업 준비와 실습 자료</span><div class="go">바로가기 →</div></a><a class="prep-card" href="sba-prep.html"><div class="mono">SBA</div><b>SBA 준비사항</b><span>수업 준비와 실습 자료</span><div class="go">바로가기 →</div></a><a class="prep-card" href="molit-prep.html"><div class="mono">국토교통부</div><b>국토부 준비사항</b><span>수업 준비와 실습 자료</span><div class="go">바로가기 →</div></a><a class="prep-card" href="prep.html"><div class="mono">공통</div><b>준비자료</b><span>사전 설문과 준비자료</span><div class="go">바로가기 →</div></a><a class="prep-card" href="resources.html"><div class="mono">공통</div><b>자료실</b><span>수업 자료 모아보기</span><div class="go">바로가기 →</div></a><a class="prep-card" href="board.html"><div class="mono">공통</div><b>게시판</b><span>공지와 수업 게시판</span><div class="go">바로가기 →</div></a></div>
+ </section>
+
  <div class="trust">
   <div class="mono" style="color:var(--fog)">왜 멘피디인가</div>
   <div class="stats">
@@ -260,7 +280,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;padding:8px 4px;dis
   <div class="kicker mono">만드는 것</div>
   <h2>말로 시키는 <em>AI</em>에서<br>일을 맡기는 <em>AI</em>까지</h2>
   <div class="bento">
-    <div class="photocard"><img src="images/site-photo-6.jpg" alt="제주 국토인재개발원 강의 현장"><div class="cap"><div class="mono">현장 · 제주 국토인재개발원</div><h3>수업 시간 안에<br>직접 만듭니다</h3><p>글, 그림, 노래, 영상을 미션 하나씩 직접 만들어 봅니다.</p></div></div>
+    <div class="photocard"><img src="images/site-photo-6-blur.jpg" alt="제주 국토인재개발원 강의 현장"><div class="cap"><div class="mono">현장 · 제주 국토인재개발원</div><h3>수업 시간 안에<br>직접 만듭니다</h3><p>글, 그림, 노래, 영상을 미션 하나씩 직접 만들어 봅니다.</p></div></div>
     <div class="uicard"><div class="mono" style="color:var(--fog)">실습 결과물</div><h3>네 가지 결과물이<br>손에 남습니다</h3><p>기관의 로고, 캐릭터, 실제 업무 주제로 실습을 다시 짭니다.</p>
       <div class="ui">
         <div class="row"><span><i class="dot" style="background:var(--cyan)"></i>글</span><b>보고서 · 기획안 · 대본 · 요약</b></div>
@@ -424,7 +444,8 @@ tabsEl.addEventListener('click',function(e){
 
 var photos=[[10,"LG유플러스"],[11,"국방부"],[1,"굽네치킨"],[6,"제주 국토인재개발원"],[12,"농협 양재 연수원"],[13,"서울 스마트패션 센터"],[8,"한양대학교"],[2,"농협 경주연수원"],[3,"문화체육관광부"],[4,"국민연금공단"],[5,"부산시청"],[9,"KLPGA"]];
 var gal=document.getElementById('gallery');
-gal.innerHTML=photos.map(function(p){return '<figure data-src="images/site-photo-'+p[0]+'.jpg" data-cap="'+p[1]+' 강의 현장"><img loading="lazy" src="images/site-photo-'+p[0]+'.jpg" alt="'+p[1]+' 강의 현장"><figcaption>'+p[1]+'</figcaption></figure>'}).join('');
+var blurSet={5:1,6:1,11:1,12:1,13:1};
+gal.innerHTML=photos.map(function(p){var src='images/site-photo-'+p[0]+(blurSet[p[0]]?'-blur':'')+'.jpg';return '<figure data-src="'+src+'" data-cap="'+p[1]+' 강의 현장"><img loading="lazy" src="'+src+'" alt="'+p[1]+' 강의 현장"><figcaption>'+p[1]+'</figcaption></figure>'}).join('');
 var lb=document.getElementById('lb');
 gal.addEventListener('click',function(e){var f=e.target.closest('figure');if(!f)return;
  document.getElementById('lbImg').src=f.dataset.src;
