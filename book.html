@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>독자 실습실 | 당장 써먹는 생성형 AI 7단계</title>
+<meta name="robots" content="noindex"><!-- 출간 때 이 줄을 지우면 검색에 나옵니다 -->
+<meta name="description" content="책 「당장 써먹는 생성형 AI 7단계」의 실습을 1단계부터 순서대로 따라 하는 페이지입니다. 입력할 글을 복사하고 실습 파일을 내려받을 수 있습니다.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/ycontents-tab-32.png">
+<link rel="apple-touch-icon" href="images/ycontents-tab-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:dark;
+ --abyss:#012624;--deep:#011d1c;--kelp:#003734;--mist:#edfffe;--white:#fff;--silver:#bbc7c6;--pink:#fde9ff;--line:rgba(237,255,254,.14);
+ --aurora:linear-gradient(90deg,#cbfffc 0%,#edfffe 26.25%,#fffdfa 47.57%,#fad1ff 88.96%);
+ --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+ --gut:max(clamp(20px,5vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--abyss);color:var(--silver);font:400 16px/1.65 var(--font);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,figure,pre{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3,b{font-weight:500;color:var(--white)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4}
+.in{max-width:920px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border-radius:6px;background:var(--aurora);color:#0b2322;font-size:15px;font-weight:500;transition:filter .2s}
+.btn:hover{filter:brightness(.93)}
+.btn.dark{background:rgba(0,104,98,.72);color:var(--white)}.btn.dark:hover{background:rgba(3,81,75,.9);filter:none}
+
+.top{background:rgb(0,72,67);padding:0 var(--gut)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:14px;color:var(--white);font-weight:500;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.logo img{height:28px;width:auto}.logo span{padding-left:14px;border-left:1px solid rgba(255,255,255,.4);line-height:1.2}
+.home{padding:12px 0;font-size:14px;color:var(--white);white-space:nowrap}.home:hover{color:var(--pink)}
+
+.hero{padding:clamp(56px,8vw,96px) var(--gut) clamp(40px,5vw,64px);background:radial-gradient(46% 90% at 88% 20%,rgba(0,163,155,.6),transparent 100%),linear-gradient(180deg,#011413,#012624)}
+.hero p:first-child{color:var(--mist);font-size:15px}
+h1{margin-top:12px;font-size:clamp(38px,6.4vw,68px);line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.sub{max-width:560px;margin-top:20px;font-size:clamp(16px,1.6vw,18px);text-wrap:pretty}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.how b{display:block;font-size:17px}
+
+.tabs{position:sticky;top:0;z-index:10;background:var(--deep);padding:0 var(--gut);border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;align-items:center;gap:16px;height:64px}
+.tabs nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.tabs nav::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;font-size:15px;white-space:nowrap}
+.tabs a:hover{color:var(--white)}.tabs a.on{background:var(--kelp);color:var(--white)}.tabs a.full{color:#7fe6df}
+.count{flex:none;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.count b{color:var(--mist)}
+.meter{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--aurora);transition:width .3s}
+
+section.stage{padding:clamp(56px,8vw,88px) var(--gut) 0}
+.stage h2{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.035em}
+.stage>.in>p{max-width:600px;margin-top:12px;text-wrap:pretty}
+.list{display:grid;gap:10px;margin-top:28px}
+details{border-radius:16px;background:var(--kelp)}
+summary{display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 22px;cursor:pointer;list-style:none;border-radius:16px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#004a45}details[open]>summary{background:none}
+.tick{display:grid;place-items:center;flex:none;width:26px;height:26px;border:1.5px solid rgba(237,255,254,.4);border-radius:50%}
+.tick svg{width:13px;height:13px;stroke-width:2;opacity:0}
+.done .tick{background:#7fe6df;border-color:#7fe6df;color:#012624}.done .tick svg{opacity:1}
+summary h3{flex:1;font-size:clamp(17px,2vw,20px);line-height:1.35;letter-spacing:-.02em}
+summary h3 small{display:block;margin-bottom:2px;font-size:13px;font-weight:400;color:var(--silver);letter-spacing:0}
+.chev{width:14px;height:14px;transition:transform .2s}details[open] .chev{transform:rotate(180deg)}
+.body{padding:4px 22px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid rgba(237,255,254,.3);border-radius:6px;color:var(--white);font-size:15px}.tools a:hover{background:rgba(237,255,254,.08)}
+.box{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--deep)}
+.box>b{font-size:15px}.need li{position:relative;margin-top:6px;padding-left:16px;font-size:15px}.need li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:#7fe6df}
+.files li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-top:1px solid var(--line)}.files li:first-of-type{margin-top:10px}.files li:last-child{padding-bottom:0}
+.files span{flex:1 1 190px;font-size:15px;line-height:1.4;color:var(--white);overflow-wrap:anywhere}.files small{display:block;font-size:13px;color:var(--silver)}
+.mini{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border-radius:6px;background:rgba(0,104,98,.72);color:var(--white);font-size:14px;white-space:nowrap}.mini:hover{background:#005a54}
+.mini.ok{background:#7fe6df;color:#012624}
+.steps{counter-reset:s;margin-top:28px;display:grid;gap:24px}
+.steps>li{counter-increment:s;position:relative;padding-left:44px;color:var(--mist)}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(0,104,98,.9);color:var(--white);font-size:14px;font-weight:500}
+.copy{margin-top:12px;border-radius:12px;background:var(--mist);color:#0b2322;overflow:hidden}
+.copy div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 0 16px;font-size:13px;color:#3d5a58}
+.copy .mini{min-height:40px;background:#00504b;color:#fff}.copy .mini:hover{background:#003734}.copy .mini.ok{background:#012624}
+.copy pre{padding:6px 16px 16px;font:400 15px/1.65 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+figure{margin-top:28px;border-radius:12px;overflow:hidden;background:var(--deep)}figure img{width:auto;max-height:560px;margin:0 auto}
+figcaption{padding:10px 16px;font-size:14px}
+.tip{margin-top:24px;padding-left:16px;border-left:2px solid var(--pink);font-size:15px;color:var(--mist);text-wrap:pretty}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:28px}.undo{min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.all{margin:clamp(64px,9vw,110px) auto 0}.all .box{margin:0;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--kelp);border-radius:16px}.all h2{font-size:22px}.all p{margin-top:4px;font-size:15px}
+.all{padding:0 var(--gut)}
+footer{margin-top:clamp(64px,9vw,110px);padding:32px var(--gut) 48px;background:var(--deep);font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:4px 24px}footer a{padding:8px 0}footer a:hover{color:var(--white)}
+.msg{padding:40px 0}
+@media(max-width:640px){
+ .how{grid-template-columns:1fr;gap:14px}.go .btn{flex:1 1 100%}
+ summary{padding:12px 16px;gap:12px}.body{padding:4px 16px 22px}.steps>li{padding-left:0}.steps>li>p{padding-left:40px;min-height:28px}.next .btn{width:100%}
+ .tabs .in{gap:10px}.tabs a{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+ <a class="logo" href="index.html" aria-label="멘피디 홈으로"><picture><source media="(max-width:760px)" srcset="images/ycontents-icon-white.svg" width="25" height="26"><img src="images/ycontents-logo-white.svg" alt="" width="138" height="28"></picture><span>멘피디</span></a>
+ <a class="home" href="index.html">홈으로</a>
+</div></div>
+<main>
+<div class="hero"><div class="in">
+ <p>「당장 써먹는 생성형 AI 7단계」 독자 전용</p>
+ <h1>독자 실습실</h1>
+ <p class="sub">책의 실습을 1단계부터 순서대로 따라 하는 곳입니다. 길게 입력할 글은 복사하고, 실습 파일은 내려받아 쓰세요.</p>
+ <div class="go"><button class="btn" id="resume" type="button">1단계부터 시작하기</button><a class="btn dark" id="zip" href="downloads/book/all.zip" download="책_실습재료_전체.zip">실습 파일 전체 받기</a></div>
+ <div class="how">
+  <div><b>위에서 아래로</b>앞에서 만든 결과를 뒤에서 다시 씁니다.</div>
+  <div><b>복사해서 붙여 넣기</b>밝은 칸의 글이 AI에게 보낼 글입니다.</div>
+  <div><b>이유는 책에서</b>왜 이렇게 하는지는 책의 같은 꼭지에 있습니다.</div>
+ </div>
+</div></div>
+<div class="tabs"><div class="in"><nav id="tabs" aria-label="단계 바로가기"></nav><p class="count" id="count" aria-live="polite"></p></div><div class="meter" id="meter"></div></div>
+<div id="stages"><div class="in msg" style="padding-left:var(--gut);padding-right:var(--gut)"><p>실습을 불러오고 있습니다.</p></div></div>
+<div class="all"><div class="in box"><div><h2>화면이 책과 다른가요?</h2><p>AI 서비스는 버튼 이름과 위치가 자주 바뀝니다. 화면을 캡처해 그 AI에게 “지금 어디를 눌러야 해?”라고 물어보세요.</p></div></div></div>
+</main>
+<footer><div class="in"><span style="padding:8px 0;margin-right:auto">서진원(멘피디), 와이컨텐츠</span><a href="index.html">홈</a><a href="resources.html">자료실</a><a href="index.html#contact">강의 문의</a></div></footer>
+<script>
+/* 실습 내용은 data/book.json 에 있습니다. 글을 고치려면 그 파일만 고치면 됩니다.
+   실습 하나의 주소는 book.html#p3-5 (3단계 5꼭지), 단계 주소는 book.html#s3 입니다. 책의 QR 코드에 쓸 수 있습니다. */
+{
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='menpd-book-done',CHECK='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 6.5 2.7 2.7L10 3.5"/></svg>',OUT='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg>';
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){}};
+const start=({stages,files})=>{
+ const flat=stages.flatMap(s=>s.items),texts={};
+ const file=k=>{const f=files[k];return '<li><span>'+esc(f.name)+'<small>'+esc(f.note)+', '+(f.kb>999?(f.kb/1024).toFixed(1)+'MB':f.kb+'KB')+'</small></span>'+(f.text?'<button class="mini" type="button" data-file="'+k+'">내용 복사</button>':'')+'<a class="mini" href="'+esc(f.href)+'" download="'+esc(f.name)+'">내려받기</a></li>'};
+ const item=(x,n)=>{const last=!flat[n+1];return '<details id="p'+x.no+'" data-no="'+x.no+'"><summary><span class="tick">'+CHECK+'</span><h3><small>'+x.no.replace('-','단계 ')+'꼭지</small>'+esc(x.title)+'</h3><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></summary><div class="body">'
+  +'<div class="tools">'+x.tools.map(t=>'<a href="'+esc(t[1])+'" target="_blank" rel="noopener">'+esc(t[0])+' 열기 '+OUT+'</a>').join('')+'</div>'
+  +(x.need?'<div class="box need"><b>미리 준비할 것</b><ul>'+x.need.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'')
+  +(x.files?'<div class="box files"><b>실습 파일</b><ul>'+(x.files[0].startsWith('bot-')?file(x.files[0])+(x.files.length>1?'<li class="each"><button class="undo" type="button" data-each aria-expanded="false">파일 하나씩 받기</button></li>':'')+x.files.slice(1).map(k=>file(k).replace('<li>','<li hidden>')).join(''):x.files.map(file).join(''))+'</ul></div>':'')
+  +'<ol class="steps">'+x.steps.map(s=>'<li><p>'+esc(s.t)+'</p>'+(s.copy||[]).map(c=>'<div class="copy"><div><span>'+esc(c[0]||'입력할 글')+'</span><button class="mini" type="button" data-copy>복사</button></div><pre>'+esc(c[1])+'</pre></div>').join('')+'</li>').join('')+'</ol>'
+  +(x.img?'<figure><img loading="lazy" src="'+esc(x.img[0])+'" width="'+x.img[1]+'" height="'+x.img[2]+'" alt="'+esc(x.img[3])+'"><figcaption>결과 예시. '+esc(x.img[3])+'</figcaption></figure>':'')
+  +(x.tip?'<p class="tip">'+esc(x.tip)+'</p>':'')
+  +'<div class="next"><button class="btn" type="button" data-next>'+(last?'다 했어요':'다 했어요, 다음 실습으로')+'</button><button class="undo" type="button" data-undo>완료 표시 지우기</button></div></div></details>'};
+ let n=0;
+ $('stages').innerHTML=stages.map(s=>'<section class="stage" id="s'+s.n+'"><div class="in"><h2>'+s.n+'단계. '+esc(s.name)+'</h2><p>'+esc(s.line)+'</p><div class="list">'+s.items.map(x=>item(x,n++)).join('')+'</div></div></section>').join('');
+ $('tabs').innerHTML=stages.map(s=>'<a href="#s'+s.n+'">'+s.n+'단계</a>').join('');
+ const tabs=[...$('tabs').children],nextUp=()=>flat.find(x=>!done.has(x.no));
+ const paint=()=>{
+  document.querySelectorAll('details').forEach(d=>{const on=done.has(d.dataset.no);d.classList.toggle('done',on);d.querySelector('[data-undo]').hidden=!on;d.querySelector('.tick').setAttribute('aria-label',on?'완료':'아직 안 함');d.querySelector('.tick').setAttribute('role','img')});
+  const c=flat.filter(x=>done.has(x.no)).length,u=nextUp();
+  $('count').innerHTML='<b>'+c+'</b> / '+flat.length+' 완료';$('meter').style.width=c/flat.length*100+'%';
+  stages.forEach((s,i)=>tabs[i].classList.toggle('full',s.items.every(x=>done.has(x.no))));
+  $('resume').textContent=!c?'1단계부터 시작하기':u?'이어서 하기: '+u.no.replace('-','단계 ')+'꼭지':'처음부터 다시 보기';
+ };
+ const show=no=>{const d=$('p'+no);if(!d)return;document.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false});d.open=true;requestAnimationFrame(()=>{d.scrollIntoView();d.querySelector('summary').focus({preventScroll:true})})};
+ $('resume').addEventListener('click',()=>show((nextUp()||flat[0]).no));
+ const ok=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;b.classList.toggle('ok',t==='복사됨');clearTimeout(b.tm);b.tm=setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},1800)};
+ const copy=(b,t)=>{
+  const old=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();ok(b,r?'복사됨':'직접 선택해 주세요')};
+  navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(()=>ok(b,'복사됨'),old):old()};
+ const load=k=>texts[k]!==undefined?Promise.resolve():fetch(files[k].href).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{texts[k]=t});
+ $('stages').addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('[data-file]').forEach(b=>load(b.dataset.file).catch(()=>{}))},true);
+ $('stages').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.closest('details'),no=d.dataset.no;
+  if('copy' in b.dataset)copy(b,b.closest('.copy').querySelector('pre').textContent);
+  else if(b.dataset.file){const k=b.dataset.file;if(texts[k]!==undefined)copy(b,texts[k]);else load(k).then(()=>copy(b,texts[k])).catch(()=>ok(b,'내려받아 주세요'))}
+  else if('each' in b.dataset){b.closest('ul').querySelectorAll('li[hidden]').forEach(l=>l.hidden=false);b.closest('li').hidden=true}
+  else if('undo' in b.dataset){done.delete(no);save();paint();d.querySelector('[data-next]').focus()}
+  else if('next' in b.dataset){done.add(no);save();paint();const x=flat[flat.findIndex(f=>f.no===no)+1];if(x){history.replaceState(null,'','#p'+x.no);show(x.no)}else{d.open=false;d.querySelector('summary').focus()}}
+ });
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;tabs.forEach(t=>{const on=t.hash==='#'+x.target.id;t.classList.toggle('on',on);if(on){t.setAttribute('aria-current','true');const nav=$('tabs');nav.scrollLeft=t.offsetLeft-nav.offsetLeft-nav.clientWidth/2+t.offsetWidth/2}else t.removeAttribute('aria-current')})}),{rootMargin:'-30% 0px -65% 0px'});
+ document.querySelectorAll('.stage').forEach(s=>io.observe(s));
+ const route=()=>{const h=location.hash.slice(1);if(/^p\d-\d+$/.test(h))show(h.slice(1));else if(/^s\d$/.test(h)&&$(h))$(h).scrollIntoView()};
+ addEventListener('hashchange',route);paint();route();
+};
+fetch('data/book.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(start).catch(()=>{$('stages').querySelector('p').textContent='실습을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+}
+</script>
+</body>
+</html>
