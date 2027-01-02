@@ -1,0 +1,151 @@
+/* 하위 페이지 공통 디자인 : 첫 화면(index.html)과 같은 옷. js/look.js 가 불러옵니다 */
+html[data-look="shop"] body.dusk-page{--ink:#111;--accent:#111;--paper:#f2f4f5;--wash:#ededf0;--line:rgba(0,0,0,.08);--muted:#686563;--d-paper:#fff;background:#fff !important;color:#111 !important}
+html[data-look="shop"] body.dusk-page .top{background:rgba(255,255,255,.86) !important;backdrop-filter:blur(18px) !important;border-bottom:0 !important;min-height:68px !important}
+html[data-look="shop"] body.dusk-page .top .top-brand,html[data-look="shop"] body.dusk-page .top .top-brand i{color:#111 !important}
+html[data-look="shop"] body.dusk-page .top-links a{color:#3b3f46 !important;font-weight:600 !important}
+html[data-look="shop"] body.dusk-page .top-links a:hover{color:#111 !important}
+html[data-look="shop"] body.dusk-page .top-links a[aria-current="page"]{color:#fff !important;background:#111 !important;border-radius:999px !important;padding:9px 18px !important;border-bottom:0 !important}
+html[data-look="shop"] body.dusk-page .page-intro{background:none !important;box-shadow:none !important;clip-path:none !important;border-radius:clamp(28px,4vw,56px) !important;width:min(1500px,calc(100vw - 32px)) !important;margin-left:50% !important;transform:translateX(-50%) !important;max-width:none !important;padding:clamp(64px,8vw,120px) clamp(20px,4vw,48px) !important;text-align:center !important;margin-top:8px !important;color:#111 !important}
+html[data-look="shop"] body.dusk-page .page-intro h1{color:#000 !important;font-size:clamp(36px,5.2vw,72px) !important;font-weight:600 !important;letter-spacing:-.045em !important;text-align:center !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important}
+html[data-look="shop"] body.dusk-page .page-intro p,html[data-look="shop"] body.dusk-page .page-intro .lede,html[data-look="shop"] body.dusk-page .page-intro .lede-highlight{color:#2c3138 !important;text-align:center !important;max-width:680px !important;margin-left:auto !important;margin-right:auto !important;font-weight:500 !important}
+html[data-look="shop"] body.dusk-page .page-intro b,html[data-look="shop"] body.dusk-page .page-intro strong,html[data-look="shop"] body.dusk-page .page-intro .wl-type,html[data-look="shop"] body.dusk-page .page-intro .caret{color:#000 !important}
+html[data-look="shop"] body.dusk-page .page-intro .badge,html[data-look="shop"] body.dusk-page .page-intro .eyebrow{background:rgba(255,255,255,.72) !important;color:#686563 !important;border:0 !important;border-radius:999px !important;font-family:inherit !important;letter-spacing:0 !important}
+html[data-look="shop"] body.dusk-page .wrap h2{color:#000 !important;font-weight:600 !important;letter-spacing:-.045em !important}
+html[data-look="shop"] body.dusk-page .group-num{color:#686563 !important;background:none !important;border:0 !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page .group-desc{color:#686563 !important}
+html[data-look="shop"] body.dusk-page .step,html[data-look="shop"] body.dusk-page .item,html[data-look="shop"] body.dusk-page .item-group,html[data-look="shop"] body.dusk-page .acc,html[data-look="shop"] body.dusk-page .session,html[data-look="shop"] body.dusk-page .tip,html[data-look="shop"] body.dusk-page .note,html[data-look="shop"] body.dusk-page .panel,html[data-look="shop"] body.dusk-page .search,html[data-look="shop"] body.dusk-page .file,html[data-look="shop"] body.dusk-page .link,html[data-look="shop"] body.dusk-page .prep-jump,html[data-look="shop"] body.dusk-page .quicklink-card,html[data-look="shop"] body.dusk-page .tri-card,html[data-look="shop"] body.dusk-page .choice-card{background:#f2f4f5 !important;border:0 !important;border-radius:24px !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page .step{padding:16px 20px !important}
+html[data-look="shop"] body.dusk-page .steplist{gap:10px !important;border:0 !important;background:none !important}
+html[data-look="shop"] body.dusk-page .press{background:#f2f4f5 !important;border:0 !important;border-radius:24px !important}
+html[data-look="shop"] body.dusk-page .logo-emoji,html[data-look="shop"] body.dusk-page .service-logo{border-radius:16px !important;border:0 !important;background:#fff !important}
+html[data-look="shop"] body.dusk-page .go,html[data-look="shop"] body.dusk-page .dl-btn,html[data-look="shop"] body.dusk-page .acc-badge,html[data-look="shop"] body.dusk-page .ext,html[data-look="shop"] body.dusk-page .session-tag{background:#000 !important;color:#fff !important;border:0 !important;border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .go.ghost,html[data-look="shop"] body.dusk-page figure .go,html[data-look="shop"] body.dusk-page button.go{background:#ececef !important;color:#111 !important}
+html[data-look="shop"] body.dusk-page .lab,html[data-look="shop"] body.dusk-page .thc,html[data-look="shop"] body.dusk-page .k7,html[data-look="shop"] body.dusk-page .qtable,html[data-look="shop"] body.dusk-page .cmp,html[data-look="shop"] body.dusk-page .tbl,html[data-look="shop"] body.dusk-page .wl-st,html[data-look="shop"] body.dusk-page .smp,html[data-look="shop"] body.dusk-page .mapc,html[data-look="shop"] body.dusk-page .ft,html[data-look="shop"] body.dusk-page .sos-item,html[data-look="shop"] body.dusk-page .rv,html[data-look="shop"] body.dusk-page .mo-c,html[data-look="shop"] body.dusk-page .faq details,html[data-look="shop"] body.dusk-page .meaning>div,html[data-look="shop"] body.dusk-page .sq12 li,html[data-look="shop"] body.dusk-page .sky-l{border:0 !important;border-radius:26px !important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 40px rgba(20,30,45,.07) !important;background:#fff !important}
+html[data-look="shop"] body.dusk-page .lab{border-radius:36px !important;overflow:clip !important}
+html[data-look="shop"] body.dusk-page .sky-l:last-child{background:#f2f4f5 !important}
+html[data-look="shop"] body.dusk-page .lab-n{background:#000 !important}
+html[data-look="shop"] body.dusk-page .lab .step,html[data-look="shop"] body.dusk-page .lab figure{background:#f2f4f5 !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page figure{border:0 !important;border-radius:18px !important}
+html[data-look="shop"] body.dusk-page .copybox{background:#f2f4f5 !important;border:0 !important;border-radius:24px !important;overflow:hidden !important}
+html[data-look="shop"] body.dusk-page .copybox-head{background:#ececef !important;color:#111 !important;border:0 !important}
+html[data-look="shop"] body.dusk-page .copybox-head span{color:#111 !important}
+html[data-look="shop"] body.dusk-page .copybox pre{color:#23262b !important;background:#f2f4f5 !important}
+html[data-look="shop"] body.dusk-page .copy-btn{background:#000 !important;color:#fff !important;border:0 !important;border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .copy-btn.copied{background:#686563 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .tag{border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .fix,html[data-look="shop"] body.dusk-page .fillb,html[data-look="shop"] body.dusk-page .saveas{border:0 !important;border-radius:24px !important}
+html[data-look="shop"] body.dusk-page .saveas{background:#f2f4f5 !important;color:#000 !important}
+html[data-look="shop"] body.dusk-page .fillb{border-radius:30px !important}
+html[data-look="shop"] body.dusk-page .ft-h,html[data-look="shop"] body.dusk-page .cmp th,html[data-look="shop"] body.dusk-page .tbl th{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .ft-f .ok{background:#ececef !important;color:#23262b !important}
+html[data-look="shop"] body.dusk-page .wf{background:#f2f4f5 !important;border:0 !important;border-radius:26px !important;color:#111 !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page .wf.m{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .wf.m strong,html[data-look="shop"] body.dusk-page .wf.m small{color:#fff !important}
+html[data-look="shop"] body.dusk-page .kday a,html[data-look="shop"] body.dusk-page .w2flow+.x{border:0 !important;border-radius:28px !important;background:#f2f4f5 !important;color:#111 !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page .kday a.cur{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .kday a.cur b,html[data-look="shop"] body.dusk-page .kday a.cur small{color:#fff !important}
+html[data-look="shop"] body.dusk-page .kday a:not(.cur) b,html[data-look="shop"] body.dusk-page .kday a:not(.cur) small{color:#111 !important}
+html[data-look="shop"] body.dusk-page .pg12{background:#f2f4f5 !important;color:#111 !important;border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .mind div,html[data-look="shop"] body.dusk-page .sky-p div,html[data-look="shop"] body.dusk-page .meaning .x{border-radius:28px !important;background:#000 !important}
+html[data-look="shop"] body.dusk-page .mind div:last-child,html[data-look="shop"] body.dusk-page .sky-p div:last-child{background:#5433eb !important}
+html[data-look="shop"] body.dusk-page .tk1{background:#000 !important;border-radius:999px !important;padding:18px 28px !important}
+html[data-look="shop"] body.dusk-page .sc5>div,html[data-look="shop"] body.dusk-page .k7lad li{border-radius:22px !important}
+html[data-look="shop"] body.dusk-page .k7lad li{background:#000 !important;border-radius:18px 18px 0 0 !important}
+html[data-look="shop"] body.dusk-page .k7lad li.s6{background:#5433eb !important}
+html[data-look="shop"] body.dusk-page .k7lad li.s7{background:#dcdce1 !important;color:#3b3f46 !important}
+html[data-look="shop"] body.dusk-page .jump.pin{background:rgba(255,255,255,.88) !important;border:0 !important;border-radius:999px !important;box-shadow:0 8px 28px rgba(20,30,45,.10) !important;backdrop-filter:blur(16px) !important}
+html[data-look="shop"] body.dusk-page .jump a,html[data-look="shop"] body.dusk-page .jump.pin a{background:#f3f3f5 !important;color:#111 !important;border:0 !important;border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .jump a span,html[data-look="shop"] body.dusk-page .jump.pin a span{color:#686563 !important}
+html[data-look="shop"] body.dusk-page .jump.pin a:hover,html[data-look="shop"] body.dusk-page .jump a:hover{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .chip{background:#f3f3f5 !important;color:#111 !important;border:0 !important;border-radius:999px !important}
+html[data-look="shop"] body.dusk-page .chip[aria-pressed="true"]{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .game-btn{border-radius:28px !important}
+html[data-look="shop"] body.dusk-page #k-sos{background:#000 !important;border-radius:44px !important;padding:clamp(28px,4vw,52px) !important;margin-bottom:40px !important}
+html[data-look="shop"] body.dusk-page #k-sos h2,html[data-look="shop"] body.dusk-page #k-sos .group-num{color:#fff !important}
+html[data-look="shop"] body.dusk-page #k-sos .group-desc{color:#a4a7ad !important}
+html[data-look="shop"] body.dusk-page #k-sos .faq details{background:#1b1b1e !important;color:#d4d6da !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page #k-sos .faq summary{color:#fff !important}
+@media(max-width:760px){html[data-look="shop"] body.dusk-page .top-links a[aria-current="page"]{padding:6px 14px !important}
+html[data-look="shop"] body.dusk-page .tk1{border-radius:26px !important}
+html[data-look="shop"] body.dusk-page #k-sos{border-radius:30px !important}
+html[data-look="shop"] body.dusk-page .lab{border-radius:28px !important}
+}
+html[data-look="shop"] body.dusk-page .top{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:16px !important}
+html[data-look="shop"] body.dusk-page .top-links{display:flex !important;align-items:center !important}
+html[data-look="shop"] body.dusk-page .page-intro p{max-width:600px !important}
+html[data-look="shop"] body.dusk-page .kday a:not(.cur) i{color:#686563 !important}
+html[data-look="shop"] body.dusk-page .kday a.cur i{color:#c0b5f3 !important}
+html[data-look="shop"] .stat b{word-break:keep-all !important}
+html[data-look="shop"] body.dusk-page .page-intro .lede,html[data-look="shop"] body.dusk-page .page-intro .lede-highlight,html[data-look="shop"] body.dusk-page .page-intro p{max-width:580px !important}
+html[data-look="shop"] body.dusk-page .page-intro{margin-bottom:clamp(36px,5vw,64px) !important}
+html[data-look="shop"] body.dusk-page .wrap{overflow:visible !important}
+html[data-look="shop"] body.dusk-page .page-intro .game-btn{margin-left:auto !important;margin-right:auto !important}
+html[data-look="shop"] body.dusk-page .page-intro a[href*="game"],html[data-look="shop"] body.dusk-page .page-intro a[href*="game"] :is(b,strong,span,p,small){text-align:left !important}
+html[data-look="shop"] body.dusk-page .page-intro a[href*="game"] :is(b,strong):not([class]){color:#fff !important}
+html[data-look="shop"] body.dusk-page .page-intro .btn-dashboard{background:#000 !important;color:#fff !important;border:0 !important}
+html[data-look="shop"] body.dusk-page .page-intro :has(>.btn-dashboard){justify-content:center !important;text-align:center !important}
+html[data-look="shop"] body.dusk-page .top-links{gap:2px 20px !important}
+html[data-look="shop"] body.dusk-page .page-intro .gamebtn{margin-left:auto !important;margin-right:auto !important}
+
+/* ---------- 첫 화면과 맞춘 부분 ---------- */
+html[data-look="shop"]{background:#f2f4f5;color-scheme:light}
+html[data-look="shop"] body.dusk-page{--muted:#686563;--wash:#f2f4f5;--paper:#fff;--line:#ebebeb;--accent:#000;--ink:#000;position:relative;isolation:isolate;margin:0;padding:10px 10px 10px 76px !important;min-height:100vh;background:#f2f4f5 !important;color:#000 !important;letter-spacing:-.025em;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif !important}
+html[data-look="shop"] body.dusk-page::before{content:"" !important;display:block !important;position:absolute !important;inset:10px 10px 10px 76px !important;width:auto !important;height:auto !important;z-index:-1 !important;background:#fff !important;border-radius:28px !important;box-shadow:0 2px 8px rgba(0,0,0,.06) !important;opacity:1 !important;transform:none !important;pointer-events:none}
+html[data-look="shop"] body.dusk-page::after{display:none !important}
+html[data-look="shop"] .shop-side{position:fixed;inset:0 auto 0 0;width:76px;z-index:60;display:flex;flex-direction:column;align-items:center;padding:20px 0}
+.shop-side img{display:block}
+.shop-side nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:clamp(12px,7vh,72px)}
+.shop-side nav a{display:grid;justify-items:center;align-content:center;gap:3px;width:56px;height:56px;border-radius:20px;color:#686563;font-size:12px;line-height:1.2;text-decoration:none}
+.shop-side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.shop-side nav a:hover,.shop-side nav a[aria-current]{background:#fff;color:#000}.shop-side nav a[aria-current]{box-shadow:0 2px 8px rgba(0,0,0,.06)}.shop-side nav a:last-child{margin-top:auto}
+
+html[data-look="shop"] body.dusk-page .top{background:rgba(255,255,255,.96) !important;backdrop-filter:none !important;border-radius:28px 28px 0 0 !important;padding:10px clamp(16px,2.4vw,32px) !important}
+html[data-look="shop"] body.dusk-page .top .top-brand,html[data-look="shop"] body.dusk-page .top .top-brand i{color:#5433eb !important;font-weight:600 !important;font-size:23px !important;letter-spacing:-.065em !important;white-space:nowrap}
+html[data-look="shop"] body.dusk-page .top-links{gap:4px !important}
+html[data-look="shop"] body.dusk-page .top-links a{display:inline-flex !important;align-items:center;min-height:40px !important;padding:0 14px !important;border:0 !important;border-radius:99px !important;color:#686563 !important;font-size:14.500px !important;font-weight:500 !important}
+html[data-look="shop"] body.dusk-page .top-links a[hidden]{display:none !important}
+html[data-look="shop"] body.dusk-page .top-links a:hover{background:#f2f4f5 !important;color:#000 !important}
+html[data-look="shop"] body.dusk-page .top-links a[aria-current="page"]{padding:0 16px !important;background:#000 !important;color:#fff !important}
+
+html[data-look="shop"] body.dusk-page .page-intro{width:auto !important;margin:0 0 32px !important;transform:none !important;border-radius:0 !important;padding:clamp(32px,4.500vw,60px) 0 clamp(12px,2vw,24px) !important;background:none !important}
+html[data-look="shop"] body.dusk-page .page-intro h1{font-size:clamp(32px,4.200vw,54px) !important;font-weight:600 !important;line-height:1.15 !important;letter-spacing:-.055em !important;margin-top:14px !important;text-wrap:balance}
+html[data-look="shop"] body.dusk-page .page-intro :is(p,.lede,.lede-highlight){color:#686563 !important;font-weight:400 !important;font-size:17px !important;line-height:1.6 !important;text-wrap:pretty}
+html[data-look="shop"] body.dusk-page .page-intro :is(.badge,.eyebrow){display:inline-block !important;width:auto !important;background:#f2f4f5 !important;color:#000 !important;font-size:14px !important;font-weight:500 !important;letter-spacing:-.02em !important;padding:6px 14px !important;text-transform:none !important}
+html[data-look="shop"] body.dusk-page .page-intro:has(>.eyebrow){text-align:center}
+html[data-look="shop"] body.dusk-page :is(h1,h2,h3,h4){font-weight:600 !important;letter-spacing:-.045em !important;font-family:inherit !important}
+html[data-look="shop"] body.dusk-page :is(.badge,.eyebrow,.mark,.cat,.date,.group-num,.session-tag,.acc-badge,.tag,.chip,.count,.ext){font-family:inherit !important;letter-spacing:-.02em !important}
+
+/* 카드와 알약 */
+html[data-look="shop"] body.dusk-page :is(.step,.item,.acc,.session,.tip,.note,.panel,.quicklink-card,.tri-card,.choice-card){background:#f2f4f5 !important}
+html[data-look="shop"] body.dusk-page .item,html[data-look="shop"] body.dusk-page .prep-jump{background:#fff !important;box-shadow:0 0 14px rgba(0,0,0,.06),0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1) !important}
+html[data-look="shop"] body.dusk-page .item.open{box-shadow:0 4px 24px rgba(0,0,0,.12) !important}
+html[data-look="shop"] body.dusk-page .search{background:#fff !important;border:1px solid rgba(0,0,0,.1) !important;border-radius:99px !important;min-height:56px;padding:0 26px !important;box-shadow:0 4px 24px rgba(0,0,0,.12) !important;color:#000 !important;font-size:16px !important}
+html[data-look="shop"] body.dusk-page .search:focus{border-color:#000 !important}
+html[data-look="shop"] body.dusk-page .search::placeholder{color:#787574 !important}
+html[data-look="shop"] body.dusk-page .chip{min-height:44px;padding:0 18px !important;background:#fff !important;border:1px solid #ebebeb !important;box-shadow:0 2px 8px rgba(0,0,0,.06) !important;font-weight:500 !important}
+html[data-look="shop"] body.dusk-page .chip[aria-pressed="true"]{background:#000 !important;border-color:#000 !important}
+html[data-look="shop"] body.dusk-page :is(.go,.dl-btn,.copy-btn){font-weight:500 !important;box-shadow:none !important}
+html[data-look="shop"] body.dusk-page :is(.go,.dl-btn):hover{background:#332f2d !important}
+html[data-look="shop"] body.dusk-page :is(.go.ghost,figure .go,button.go):hover{background:#ddd !important}
+html[data-look="shop"] body.dusk-page :is(.jump a,.jump.pin a){background:#fff !important;border:1px solid #ebebeb !important;box-shadow:0 2px 8px rgba(0,0,0,.06) !important;font-weight:500 !important}
+html[data-look="shop"] body.dusk-page .copy-btn.copied{background:#5433eb !important}
+html[data-look="shop"] body.dusk-page :focus-visible{outline:2px solid #000 !important;outline-offset:3px}
+html[data-look="shop"] body.dusk-page :is(.wrap){background:none !important}
+
+@media(max-width:900px){html[data-look="shop"] body.dusk-page .top{flex-wrap:wrap}}
+@media(max-width:760px){
+ .shop-side{display:none !important}
+ html[data-look="shop"] body.dusk-page{padding:0 8px 8px !important}
+ html[data-look="shop"] body.dusk-page::before{inset:0 8px 8px !important;border-radius:0 0 24px 24px !important}
+ html[data-look="shop"] body.dusk-page .top{border-radius:0 !important;gap:2px 12px !important;padding:8px 14px !important}
+ html[data-look="shop"] body.dusk-page .top-links a{min-height:44px !important}
+ html[data-look="shop"] body.dusk-page .page-intro{padding-top:24px !important;margin-bottom:20px !important}
+}
+html[data-look="shop"] body.dusk-page :not(.steplist):not(.item-group)>.step+.step{margin-top:8px}
+html[data-look="shop"] body.dusk-page .page-intro :is(.survey-btn,.btn-survey,a[href*="forms"]){background:#5433eb !important;color:#fff !important;border:0 !important;box-shadow:0 4px 24px rgba(69,36,219,.34) !important}
+html[data-look="shop"] body.dusk-page :is(.pill.free,.choice-card.c2 .tag){color:#000 !important}
+html[data-look="shop"] body.dusk-page .demo.rv,html[data-look="shop"] body.dusk-page .demo.rv small{color:#000 !important}
+html[data-look="shop"] body.dusk-page .os-toggle{background:#f2f4f5 !important;border:0 !important}html[data-look="shop"] body.dusk-page .os-toggle button.on{background:#000 !important;color:#fff !important}
+html[data-look="shop"] body.dusk-page .os-toggle button:not(.on){color:#000 !important}
+html[data-look="shop"] body.dusk-page .top{box-shadow:none !important;margin:0 !important;width:auto !important}
+html[data-look="shop"] body.dusk-page .page-intro::before,html[data-look="shop"] body.dusk-page .page-intro::after,html[data-look="shop"] body.dusk-page .top::before,html[data-look="shop"] body.dusk-page .top::after{display:none !important}

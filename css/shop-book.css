@@ -1,0 +1,22 @@
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+/* 동적교재 공통 : 첫 화면(index.html)과 같은 흰 바탕, 검정, 보라 한 가지로 맞춥니다. 맨 마지막에 불러옵니다 */
+html:root:root{color-scheme:light;--tb-bg:#f2f4f5; --tb-card:#ffffff; --tb-fg:#000000; --tb-muted:#686563; --tb-line:#ebebeb; --tb-navy:#000000; --tb-navy2:#686563; --tb-peach:#332f2d; --tb-eyebrow-bg:#f2f4f5; --tb-eyebrow-fg:#000000; --tb-hot:#e5322d; --tb-ok:#1c7a49; --tb-ok-bg:#e8f5ee; --tb-help-bg:#f2f4f5; --tb-help-line:#cccccc; --tb-screen:#ebedef; --tb-shadow:0 0 14px rgb(0 0 0 / .05),0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1); --tb-font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; --tb-hero:#332f2d;
+ --bg:#f2f4f5; --card:#ffffff; --fg:#000000; --muted:#686563; --line:#ebebeb; --navy:#000000; --navy2:#686563; --peach:#332f2d; --eyebrow-bg:#f2f4f5; --eyebrow-fg:#000000; --hot:#e5322d; --ok:#1c7a49; --ok-bg:#e8f5ee; --help-bg:#f2f4f5; --help-line:#cccccc; --screen:#ebedef; --shadow:0 0 14px rgb(0 0 0 / .05),0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1); --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; --chrome:#e1e4e6; --chrome2:#f7f8f8; --ph:#d5d9dc}
+body{letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word}
+body :is(h1,h2,h3){font-weight:600!important;letter-spacing:-.05em!important}
+.hero:not(.tb-atlas .hero),.tb-hero{background:#332f2d!important;border-radius:0 0 28px 28px}
+.hero h1 b,.hero h1 strong{font-weight:600}
+nav.pill,.tb-pill{background:rgba(0,0,0,.92)!important;border:0!important;border-radius:99px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:8px 12px 8px 24px!important}
+.seg button[aria-pressed="true"]{color:#000!important}
+.blue{background:#332f2d!important}
+.link:hover,.nbtn.primary:hover{background:#332f2d!important}
+body.tb-doc .section{border:0;border-radius:28px}
+body.tb-doc :is(.compare-card,.proj-card,.concept-card,.signal,.diagram){border-radius:20px}
+body.tb-doc{--accent:#000;--accent-soft:#f2f4f5}
+body.tb-atlas{--lime:#c0b5f3}body.tb-atlas .hero-caption{color:#000!important}body.tb-atlas .hero h1 em{color:#c0b5f3}
+body.tb-atlas :is(.style-card,.lesson,.reference){border-radius:28px}
+body.tb-atlas .hero::before{border-radius:0 0 28px 28px}
+html:root:root body.tb-capcut{--teal:#000;--coral-soft:#f2f4f5}
+body.tb-capcut .stage,body.tb-capcut .brand{border-radius:28px}body.tb-capcut .stage{border:0}
+body.tb-capcut .practice-box .ptitle{color:#000}
+@media(max-width:600px){nav.pill,.tb-pill{border-radius:24px!important;padding:10px 16px!important}}

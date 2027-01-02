@@ -8,8 +8,8 @@
 <style>
 :root{
   /* ── 기존 사이트(css/styles.css) 팔레트에 맞춘 3색 ── */
-  --accent:#0071e3; --ink:#1d1d1f; --wash:#f5f5f7;
-  --paper:#FFFFFF; --line:#E4E6EB; --muted:#767C88; --radius:14px;
+  --accent:#5433eb; --ink:#000000; --wash:#f2f4f5;
+  --paper:#FFFFFF; --line:#ebebeb; --muted:#686563; --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--font-text,'Pretendard',system-ui,-apple-system,sans-serif);
@@ -28,12 +28,12 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
   border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);
   transition:border-color .18s,box-shadow .18s}
 .search::placeholder{color:#A8AEB8}
-.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,227,.14)}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(84,51,235,.14)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font:inherit;font-size:13px;font-weight:600;padding:7px 13px;cursor:pointer;
   background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);
   transition:all .16s}
-.chip:hover{border-color:#C9CDD4;color:var(--ink)}
+.chip:hover{border-color:#cccccc;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .count{font-size:13px;color:var(--muted);margin-bottom:12px}
 
@@ -41,8 +41,8 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
 .item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
   overflow:hidden;transition:border-color .18s,box-shadow .18s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.item:hover{border-color:#CFD3DA}
-.item.open{border-color:var(--ink);box-shadow:0 6px 24px -12px rgba(20,24,32,.28)}
+.item:hover{border-color:#cccccc}
+.item.open{border-color:var(--ink);box-shadow:0 6px 24px -12px rgba(20, 24, 32,.28)}
 
 .head{width:100%;display:block;text-align:left;cursor:pointer;background:none;border:0;
   font:inherit;color:inherit;padding:22px 24px;position:relative}
@@ -50,14 +50,14 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
 .meta{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .date{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .cat{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;
-  background:rgba(0,113,227,.1);color:var(--accent)}
+  background:rgba(84,51,235,.1);color:var(--accent)}
 .title{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.45;padding-right:30px;display:block}
 .summary{margin-top:8px;font-size:14.5px;color:var(--muted);line-height:1.65;display:block}
 .marks{display:flex;gap:6px;margin-top:12px}
 .mark{font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:5px;
-  background:var(--wash);color:#5A616D}
+  background:var(--wash);color:#686563}
 .chev{position:absolute;top:26px;right:24px;width:11px;height:11px;
-  border-right:2px solid #B4B9C2;border-bottom:2px solid #B4B9C2;transform:rotate(45deg);
+  border-right:2px solid #cccccc;border-bottom:2px solid #cccccc;transform:rotate(45deg);
   transition:transform .22s cubic-bezier(.2,.7,.3,1)}
 .item.open .chev{transform:rotate(225deg);border-color:var(--ink)}
 
@@ -69,7 +69,7 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
   transition:all .16s;flex:none}
 .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
 .copy-btn.copied{background:var(--ink);border-color:var(--ink);color:#fff}
-.body{padding-top:6px;font-size:15.5px;line-height:1.85;color:#2E3440;
+.body{padding-top:6px;font-size:15.5px;line-height:1.85;color:#332f2d;
   white-space:pre-wrap;word-break:break-word}
 .body a{color:var(--accent)}
 .body img{max-width:100%;height:auto;border-radius:10px;margin:6px 0}
@@ -84,7 +84,7 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
 .links{list-style:none;display:flex;flex-direction:column;gap:8px;padding-top:20px}
 .link{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);
   border-radius:10px;text-decoration:none;color:inherit;transition:all .16s}
-.link:hover{border-color:var(--accent);background:rgba(0,113,227,.04)}
+.link:hover{border-color:var(--accent);background:rgba(84,51,235,.04)}
 .link .tag{font-size:10px;font-weight:700;letter-spacing:.05em;color:#fff;background:var(--ink);
   padding:5px 7px;border-radius:5px;flex:none}
 .link .nm{font-size:14px;font-weight:600;flex:1;word-break:break-all}
@@ -100,7 +100,7 @@ h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;line-hei
 <link rel="stylesheet" href="css/dusk-pages.css?v=20260923b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/studio-dark-pages.css?v=20261203a">
-<script src="js/look.js?v=1223a"></script>
+<script src="js/look.js?v=20270102b"></script>
 </head>
 <body class="dusk-page board-page">
 <div class="top">
